@@ -1,0 +1,56 @@
+{
+  "_comment": "Everything that changes on /links and /collab lives here. Events: the page shows the first one that has not ended yet and falls back to the Meetup page when none are left, so an old date never shows. Copy dates and links from meetup.com/grid-charleston.",
+
+  "headline": "I help investors buy Charleston rentals.",
+  "stats": [
+    { "value": "383", "label": "rentals managed by my company, Tide" },
+    { "value": "$64.7M", "label": "in closed sales since 2020" }
+  ],
+  "_stats_source": "383: Paul's own count (Dec 2026, also in his Instagram bio). $64.7M: closed volume July 2020 to Dec 2026, all property types, added up from his office reports.",
+
+  "events_page": "https://www.meetup.com/grid-charleston/",
+  "events": [
+    {
+      "title": "Deals, Donuts & Coffee",
+      "day": "Fri, Jan 8",
+      "where": "9 AM · Downtown",
+      "ends": "2027-01-08T10:00:00-05:00",
+      "url": "https://www.meetup.com/grid-charleston/events/317089398/"
+    },
+    {
+      "title": "Estate planning for investors",
+      "day": "Tue, Jan 19",
+      "where": "5:30 PM · Mount Pleasant",
+      "ends": "2027-01-19T19:30:00-05:00",
+      "url": "https://www.meetup.com/grid-charleston/events/317847738/"
+    },
+    {
+      "title": "Real Estate Investing 101",
+      "day": "Sat, Jan 23",
+      "where": "10 AM · Mount Pleasant",
+      "ends": "2027-01-23T12:00:00-05:00",
+      "url": "https://www.meetup.com/grid-charleston/events/317847745/"
+    },
+    {
+      "title": "Deals, Donuts & Coffee",
+      "day": "Fri, Feb 5",
+      "where": "9 AM · Downtown",
+      "ends": "2027-02-05T10:00:00-05:00",
+      "url": "https://www.meetup.com/grid-charleston/events/317308378/"
+    }
+  ],
+
+  "collab": {
+    "handle": "@paulkelt",
+    "profile": "https://www.instagram.com/paulkelt/",
+    "email": "collab@paulchs.com",
+    "as_of": "December 30, 2026",
+    "stats": [
+      { "value": "625", "label": "followers" },
+      { "value": "2,031", "label": "views on my marathon reel in under 3 days" },
+      { "value": "9 in 10", "label": "views on my last 3 reels came from people who don't follow me yet" }
+    ],
+    "_stats_source": "Muse Daily Reel Log, first entry, Dec 30, 2026. NOT checked against Instagram: Paul confirms before this goes live.",
+    "_email_status": "Alias on paul@paulchs.com. Not live until a test mail to it has arrived."
+  }
+}

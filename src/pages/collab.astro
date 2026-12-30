@@ -1,0 +1,63 @@
+---
+// /collab – where brands land from @paulkelt (Paul's personal Instagram).
+// Numbers are dated and live in data/links.json → collab.
+import BioLayout from "../layouts/BioLayout.astro";
+import data from "../../data/links.json";
+import { site } from "../lib/site";
+
+const { collab } = data;
+const mail = `mailto:${collab.email}?subject=COLLAB`;
+---
+
+<BioLayout
+  title="Work with Paul Kelton | Charleston, SC"
+  description="Paul Kelton is a husband, dad and marathoner building businesses in Charleston, SC. Audience numbers and how to reach him about a collab."
+>
+  <header class="top">
+    <p class="name">Paul Kelton · {collab.handle}</p>
+    <h1>Husband, dad and marathoner building businesses in Charleston.</h1>
+  </header>
+
+  <ul class="links">
+    <li>
+      <a class="btn featured" href={collab.profile} rel="noopener">
+        <span class="label">DM me COLLAB</span>
+        <span class="sub">{collab.handle} on Instagram</span>
+      </a>
+    </li>
+    <li>
+      <a class="btn" href={mail}>
+        <span class="label">Email me</span>
+        <span class="sub">{collab.email}</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="text">
+    <h2>What I post</h2>
+    <p><strong>Running.</strong> In January 2026 I could barely run a 5K. In November I finished the Philadelphia Marathon.</p>
+    <p><strong>Family.</strong> Everyday life as a husband and a dad.</p>
+    <p><strong>Work.</strong> What it takes to build businesses here.</p>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <ul class="figures">
+      {collab.stats.map((s) => <li><strong>{s.value}</strong> <span>{s.label}</span></li>)}
+    </ul>
+    <p class="note">{collab.handle} on Instagram, as of {collab.as_of}.</p>
+  </section>
+
+  <section class="text">
+    <h2>If your brand is about real estate</h2>
+    <p>
+      I also run <a href={site.social.instagram} rel="noopener">@{site.handle}</a>, about buying rentals in Charleston, and host
+      <a href={data.events_page} rel="noopener">GRID Charleston</a>, a free monthly investor meetup.
+    </p>
+  </section>
+
+  <section class="text">
+    <h2>What to send me</h2>
+    <p>Your brand, what you have in mind, and your dates. That's enough to start.</p>
+  </section>
+</BioLayout>

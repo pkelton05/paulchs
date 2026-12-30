@@ -1,0 +1,183 @@
+---
+// One page per video: the question, a short answer, the video, key points and
+// the full transcript. All words come from data/videos/*.json.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CtaBlock from "../../components/CtaBlock.astro";
+import { site } from "../../lib/site";
+import { videos, watchUrl, type Video } from "../../lib/videos";
+
+export function getStaticPaths() {
+  return videos.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+interface Props {
+  v: Video;
+}
+const { v } = Astro.props;
+
+const guests = v.speakers.filter((s) => s !== site.name);
+const by = guests.length > 0 ? `${site.name} with ${guests.join(" and ")}` : site.name;
+const plain = v.chapters
+  .flatMap((c) => c.paras.map((p) => (p.who ? `${p.who}: ` : "") + p.parts.map((x) => x.text ?? x.note ?? "").join("")))
+  .join("\n");
+
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: v.videoTitle,
+  description: v.short,
+  uploadDate: v.date,
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube}`,
+  transcript: plain,
+  author: { "@type": "Person", name: site.name, url: site.url },
+};
+if (v.duration) jsonLd.duration = v.duration;
+---
+
+<BaseLayout title={`${v.question} | ${site.name}`} description={v.short} jsonLd={jsonLd}>
+  <article class="wrap page">
+    <Breadcrumb items={[{ label: "Videos", href: "/videos" }, { label: v.series }]} />
+    <h1>{v.question}</h1>
+    <p class="small by">{by} · {v.dateLabel} · {v.length}</p>
+    <p class="lead">{v.short}</p>
+
+    <div class="video">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${v.youtube}`}
+        title={v.videoTitle}
+        loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+    <p class="small"><a href={watchUrl(v.youtube)} rel="noopener">Watch on YouTube</a></p>
+
+    {
+      v.numbers.length > 0 && (
+        <dl class="numbers">
+          {v.numbers.map((n) => (
+            <div>
+              <dt>{n.value}</dt>
+              <dd>{n.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    <h2>Key points</h2>
+    {
+      v.keyPoints.map((k) => (
+        <>
+          <h3>{k.q}</h3>
+          <p>
+            {k.a}{" "}
+            <a class="ts" href={watchUrl(v.youtube, k.s)} rel="noopener" aria-label={`Watch from ${k.t}`}>
+              {k.t}
+            </a>
+          </p>
+        </>
+      ))
+    }
+
+    {v.extra.map((x) => (x.kind === "h2" ? <h2>{x.text}</h2> : x.kind === "li" ? <p class="item">{x.text}</p> : <p>{x.text}</p>))}
+
+    <h2>Full transcript</h2>
+    <p class="small">
+      Lightly edited so it reads easily. Words in brackets are notes or corrections. Tap a time to hear that part.
+    </p>
+    {
+      v.chapters.map((c) => (
+        <section class="chapter">
+          <h3>
+            <a class="ts" href={watchUrl(v.youtube, c.s)} rel="noopener" aria-label={`Watch from ${c.t}`}>
+              {c.t}
+            </a>{" "}
+            {c.heading}
+          </h3>
+          {c.paras.map((p) => (
+            <p>
+              {p.who && <strong>{p.who}: </strong>}
+              {p.parts.map((x) => (x.note ? <span class="note">{x.note}</span> : x.text))}
+            </p>
+          ))}
+        </section>
+      ))
+    }
+  </article>
+  <CtaBlock
+    heading={v.cta}
+    line={`Text or call me at ${site.phone}. I'm an investor-friendly agent in Charleston, and I host GRID Charleston.`}
+    withCall
+    where="video"
+  />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-4);
+  }
+  .page > :global(*) {
+    max-width: 46rem;
+  }
+  .by,
+  .note {
+    color: var(--pluff-soft);
+  }
+  .note {
+    font-style: italic;
+  }
+  .video {
+    aspect-ratio: 16 / 9;
+    margin-block: var(--space-3) var(--space-1);
+    background: var(--pluff);
+  }
+  .video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  h2 {
+    margin-top: var(--space-4);
+  }
+  h3 {
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-1);
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1px;
+    margin-block: var(--space-3);
+  }
+  .numbers div {
+    background: var(--haint);
+    padding: var(--space-2);
+  }
+  .numbers dt {
+    font-family: var(--font-num);
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .numbers dd {
+    margin: 0.35rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+  .item {
+    border-left: 3px solid var(--rule);
+    padding-left: var(--space-2);
+  }
+  .ts {
+    font-family: var(--font-num);
+    font-weight: 600;
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+  .chapter {
+    border-top: 1px solid var(--rule);
+    margin-top: var(--space-3);
+  }
+</style>

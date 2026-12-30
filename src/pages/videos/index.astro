@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CtaBlock from "../../components/CtaBlock.astro";
+import { videos, SERIES } from "../../lib/videos";
+
+const groups = SERIES.map((name) => ({ name, items: videos.filter((v) => v.series === name) })).filter((g) => g.items.length > 0);
+---
+
+<BaseLayout
+  title="Charleston Real Estate Videos and Transcripts | Paul Kelton"
+  description="Market updates, investor interviews and plain answers about buying, selling and renting out property in Charleston, each with a full transcript."
+>
+  <section class="wrap head">
+    <Breadcrumb items={[{ label: "Videos" }]} />
+    <h1>Videos on Charleston real estate</h1>
+    <p class="lead">
+      Market updates, investor interviews and plain answers about buying, selling and renting out property in Charleston.
+    </p>
+    {
+      groups.map((g) => (
+        <section class="group">
+          <h2>{g.name}</h2>
+          <ul role="list">
+            {g.items.map((v) => (
+              <li>
+                <a href={`/videos/${v.slug}`}>{v.question}</a>
+                <span class="small">
+                  {v.videoTitle} · {v.dateLabel} · {v.length}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+  <CtaBlock heading="Have a question I haven't covered?" line="Text or call me and I'll answer it." withCall where="videos" />
+</BaseLayout>
+
+<style>
+  .head {
+    padding-block: var(--space-4);
+  }
+  .group {
+    margin-top: var(--space-4);
+    max-width: 46rem;
+  }
+  li {
+    border-top: 1px solid var(--rule);
+    padding-block: var(--space-2);
+  }
+  li a,
+  li span {
+    display: block;
+  }
+  li a {
+    font-size: 1.1em;
+    line-height: 1.35;
+  }
+  li span {
+    color: var(--pluff-soft);
+    margin-top: 0.25rem;
+  }
+</style>

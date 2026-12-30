@@ -1,0 +1,563 @@
+{
+ "slug": "manage-short-term-rentals-charleston",
+ "youtube": "M1tbYAmL6ak",
+ "videoTitle": "Dawson Luthman on How to Operate STRs in Charleston (Pre-Event)",
+ "question": "How do you start managing short-term rentals in Charleston?",
+ "short": "Dawson Luthman of Luthman Luxury Estates went from a desk job to managing up to 22 short-term rentals, 14 of them in the Charleston area. Dawson's advice is to win the owner's trust first, keep guest messages personal, and put a little money back into the property every month or quarter.",
+ "series": "GRID Charleston podcast",
+ "date": "2026-04-14",
+ "dateLabel": "April 14, 2026",
+ "length": "19:46",
+ "duration": "PT19M46S",
+ "speakers": [
+  "Paul Kelton",
+  "Dawson Luthman"
+ ],
+ "cta": "Looking at a rental in Charleston?",
+ "numbers": [
+  {
+   "value": "22",
+   "label": "short-term rentals Dawson oversees at most, 14 of them around Charleston"
+  },
+  {
+   "value": "4 years",
+   "label": "in the business"
+  }
+ ],
+ "keyPoints": [
+  {
+   "t": "2:26",
+   "s": 146,
+   "q": "How did Dawson win the first owners?",
+   "a": "By calling landlords with rentals listed on Zillow. The pitch: a home listed at $1,000 could bring in $1,500, and Dawson would keep $200 of it."
+  },
+  {
+   "t": "4:19",
+   "s": 259,
+   "q": "What should a new manager focus on first?",
+   "a": "The owner's trust. Show how you will care for the home before you worry about software."
+  },
+  {
+   "t": "5:55",
+   "s": 355,
+   "q": "Can AI handle guest messages?",
+   "a": "Partly. Dawson uses it, but reviews dropped when the replies weren't personal. Someone still checks the messages every day."
+  },
+  {
+   "t": "9:31",
+   "s": 571,
+   "q": "What do the best owners do differently?",
+   "a": "They keep reinvesting. A couple hundred dollars a month or quarter on linens, paint and furniture keeps a home ready for guests."
+  },
+  {
+   "t": "12:51",
+   "s": 771,
+   "q": "When are the busy and slow seasons in Charleston?",
+   "a": "Dawson sees it pick up in March and April, and again in September and October, with strong summer months. December and January are slow, which makes them the time for repairs."
+  }
+ ],
+ "extra": [
+  {
+   "kind": "h2",
+   "text": "Before you buy one"
+  },
+  {
+   "kind": "p",
+   "text": "Short-term rental rules change from one city and county to the next. Check the rules for the exact address first."
+  }
+ ],
+ "chapters": [
+  {
+   "t": "0:00",
+   "s": 0,
+   "heading": "From a desk job in Ohio to 22 short-term rentals",
+   "paras": [
+    {
+     "parts": [
+      {
+       "text": "Dawson, appreciate you joining. Give me a little bit of background about yourself and how you got into the short-term rental management business."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "For sure. I grew up in small-town USA, from Ohio, so I know all you Southern people already hate me at a discount. Graduated in a class of 27 people, so super small town. Blue-collar family, worked our way through life, nothing too crazy. Went to college, got a degree in "
+      },
+      {
+       "note": "[supply management – unclear]"
+      },
+      {
+       "text": ", worked a nine-to-five office job for two years. And every day that I clocked in, I was just sitting there and I was like, dude, this is boring. I'm not fulfilling my purpose. I don't feel like I'm really serving anybody. I'm not creating anything. I'm not doing anything that really excites me."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "So I started looking at some different avenues while I was in college. Funny enough, I found one of those clickbait videos on Instagram where it's like, \"Hey, want to quit your nine-to-five job? Come do this.\" And so in college, I was like, yeah, sure, I'll try anything. So I clicked on it, started reading into it, and it was about short-term rentals. And the more that I looked into it, I was like, wow, this kind of carries some weight. I think I could actually do this. The practice seems to make sense."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "And so while I was in college and worked that nine-to-five, I started doing some cold calls, building out the short-term rental website, experimenting with different properties in my local Ohio area. And as I was doing it, I started to repeat it, did it every day more and more, and I was like, wow, this is actually an opportunity to really create a business out of it. Worked my nine-to-five for just under two years. I think right before my 23rd birthday, I quit my nine-to-five and took the Airbnb full time."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "We're up to about 20 units now total. We have a couple in the pipeline, in the midst of signings, so the number's between 18 and 22 right now. So up to 22 properties that we oversee and run. Six of those are in Ohio right now. 14 are active in the Charleston area. So we've just taken it from nothing, to kind of just a thought and an idea to an overall business now that my wife and I are scaling together."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Man, that's awesome. I love the story of just hustling and building the business. I relate to it a lot, because my background is very similar, with working nine to five, realizing I wasn't passionate about it and moving on. So that's super cool to hear your story with it."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "It's a great thing for people to have, it just wasn't for me. Somebody has to do it, but it just wasn't what excited me."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, I totally agree. So at what point did you realize that this is turning from a side hustle to the main thing?"
+      }
+     ],
+     "who": "Paul Kelton"
+    }
+   ]
+  },
+  {
+   "t": "2:26",
+   "s": 146,
+   "heading": "How he won his first owners",
+   "paras": [
+    {
+     "parts": [
+      {
+       "text": "It was really once my schedule started to change. I was clocked into my nine-to-five, doing my job, and I was getting done with my work in four to five hours of my eight-hour day. And so I had a few hours where I could either work on tomorrow's stuff and get really ahead of schedule, be done with work for my week by like Wednesday and have a bunch of free time, or I could take those couple hours and start playing around online, looking at properties, doing some revenue assessments, whatever."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "So the more that I started doing that, I started to really build out my pitch and my process to go after landlords that had properties for rent on Zillow. And I would go pitch them and I'd be like, \"Hey, your property's for rent for, say, a thousand bucks. I can get you 1,500 and I'm only going to take 200 bucks of it.\" And so you're still making more money and I'm taking it off your plate entirely."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Once I had a couple of those going, I was like, okay, cool, now I have a little bit of trust behind me. I have some reference points. I can leverage the people that I'm already doing that business with, the skill set, the opportunities, the processes, the results. And once I had, I think, about three or four of those properties running full time as active short-term rentals, getting booked up three to four months in advance, money was getting consistent and I could start to see a growth pattern. That's kind of the point where I was like, all right, cool, this is an actual business and not just a side hobby anymore. And now I can really dive into this with my full attention and make something out of it that's going to turn into a legitimate business that I can do full time and support a family on."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, I love that. That's awesome, man. Just about finding the right clients, right? And just niching down and doing that on repeat."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "For sure. A lot of trial and error and cold calling and getting told to never call you back, and just keep on going until you find your right time."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Calling them back anyway."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "Exactly."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "I love it. That's the right way to do it. If someone was going to follow your exact path into third-party short-term rental management, what would you tell them to focus on first?"
+      }
+     ],
+     "who": "Paul Kelton"
+    }
+   ]
+  },
+  {
+   "t": "4:19",
+   "s": 259,
+   "heading": "Owner trust comes first",
+   "paras": [
+    {
+     "parts": [
+      {
+       "text": "The first thing is really just getting your customer relations down. If you don't have the trust of an owner to maintain their home in the condition that they want it to be in, the processes that they want their property to operate under, that kind of client relation has to develop first before you can really start to get your systems and software in place. It's kind of like putting one foot in front of the other. It's hard to tell if you should go left or right first. But I think that you really need to figure out what you're going to do and how you're going to do it, from an operational standpoint, from the beginning: how you're going to take care of that home, how you're going to maintain it, what your maintenance schedule may be, just things of that nature."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "So you can go and present it to a property owner and be like, \"Hey, I know you have this super nice house. I know that the word Airbnb can be scary. People tend to tie it with parties. But with these processes and with this software and with these systems, this is how I can take care of your home. This is how it's constantly going to be in a showroom-ready condition. This is how we're going to reach X, Y and Z monthly revenue.\""
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "And then from that point, now you have their trust. Now you have their understanding, and they're like, okay, cool, this guy has a legitimate plan to take care of my asset. He's not going to just turn it into a party frat house. It's going to continue to make me more money than it has made, say, as a long-term rental. And now you can really go dive into it and start running the short-term side. And you can build out your messaging platforms and your guest relations and all that after you've already had your initial forefront with your property owner and built that property trust. So I think getting that property owner's trust is one of the most important things to do up front, because if you don't have that, they're not going to let you run their property."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, totally agree. What do you think is the secret sauce for guest relations? What gets the five-star reviews?"
+      }
+     ],
+     "who": "Paul Kelton"
+    }
+   ]
+  },
+  {
+   "t": "5:55",
+   "s": 355,
+   "heading": "Guest messages, AI and five-star reviews",
+   "paras": [
+    {
+     "parts": [
+      {
+       "text": "Guest relations is tricky, because it's one of those things where you have a property and you can't please every single person in the world. The bed is either going to be too soft or too hard for certain people. There's too much natural light, there's not enough natural light. So there's never just a perfect scenario. But I think the secret sauce is just to be personal."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "I know recently a lot of companies are leveraging either VAs or AI, which is great. I'm all for it. I do it myself. I have an AI bot that does a lot of my messaging. It's overseeing that messaging on a daily basis and making sure that it has a personal touch to it. So even if it is an automated message, making sure that message is personable and relatable and actively engaging the guest, rather than just firing off a blanket robot statement. I think maintaining that personal level of intimacy, whatever you want to call it, throughout their stay enhances their experience, so that they feel like they're renting from an individual and not just some big corporate company where you're just a number in the database and they hope you had a good time. I think being able to make sure that they feel taken care of is really the key."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, I completely agree. I think it's interesting you brought up that point about AI. I'm seeing a lot of it on the long-term rental property management side. A lot of property managers are talking about leveraging AI, making it their receptionist, having it communicate with residents or whatever, which is great, which is fine, and it seems like a scalable solution. But at the same time, humans like talking to humans, and they want to feel like their responses are human. I can't think of a faster way to tank your rating than to just completely offload your guest relations or your resident relations to AI."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "So I think it's really interesting that you touched on that point, because I think it's so true. I'll even go to say, I think the companies that are going to prioritize human-to-human communication and overseeing that side, I think that will be a key differentiator moving forward, because so many companies are moving strictly to AI on a lot of communications."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "I fully agree. I think AI is great. I think it's going to help a lot of businesses scale to a level that they couldn't have gotten to before. But I think it's really important to maintain that personal touch with your systems and software. You can still build out that relationship, start getting repeat guests, have a personable experience with that travel, whether it's the one time a year that they travel, at the holiday. Just making sure that there's a personal touch on it the whole way through."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Because once you start to just robot-systemize the whole thing, it goes downhill quick. I can look at my metrics. The second that I introduced AI bot responses and they weren't personable, my reviews were taken down, and I was like, all right, cool, something has to change. Playing with them, now I have it to a point where it pings them in a really nice manner that enhances their stay. So it's definitely important."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, and I think there's definitely a balance with it, right? There's an efficiency piece, where you want to have that automated messaging to make sure everybody's getting a consistent experience. But you don't want to take it too far to where it's hurting and not helping. So I think it's just finding that balance."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "One thing I love about real estate brokerage is I get to work with a lot of different clients and I get to see a lot of different ways people do business. So from your seat, as someone who is working with multiple clients and different properties and different parts of town, what are you seeing on owners that do really well and the ones that don't do really well?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "9:31",
+   "s": 571,
+   "heading": "What the best owners do differently",
+   "paras": [
+    {
+     "parts": [
+      {
+       "text": "I think it really comes down to, and I don't know the proper way to say it, but how much they understand the business. The people that are willing to reinvest in their property on a consistent basis understand that short-term rentals are an active form of revenue. It's not a set-it-and-forget-it long-term rental, where you talk to them once every 12 months and you renew their lease. With Airbnbs, you have somebody in there every couple of days checking in. So things are constantly getting moved, tweaked, banged around, dinged up. So having fresh linens, fresh items, fresh towels, fresh sheets, fresh paint jobs as needed."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Obviously you don't have to paint every single time somebody comes in. But once I can get those owners to understand that, reinvesting a couple hundred bucks a month or every quarter into their property, to keep it super nice looking rather than worn down and dingy, is the simplest way that I've had a lot of success. One of my best properties, the owner, she's in there every single time that property turns over, because she understands how important it is to make sure that property is truly showroom ready every single time. She likes to be in there. She likes to control what's going on with the operations. So she goes in there after the cleaning or during the cleaning every time to make sure that everything is 100% perfect."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "She's constantly reinvesting in that property to make improvements, whether it's a new pool liner, new outdoor furniture, new paint jobs, whatever it may be, to continue to enhance the overall experience. I'm not saying that you constantly have to spend money. That's not the goal. Everybody wants to spend money and then let their investment pay off. But at some point it is very important to continue to update and invest and improve your experience, rather than just creating an experience day one and then setting it forever and not ever tweaking it."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "I think a lot of people fall victim to creating a super cool Airbnb experience for guests to come use, and then after the first year, they're not making any improvements or enhancements. Things start to get worn down. Linens get ruined, worn out, there's holes in them, whatever it may be. And they're not apt or ready or prepared to constantly or consistently reinvest into luxury or nice usable items. And once things start to take that turn downhill, in terms of high usage and wear and tear, I think that's really the teeter-totter between a super successful Airbnb and one that starts to have initial success and then just turns straight downhill. And it's hard to turn around once you start going downhill."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, wow, what a great answer. You just have to keep reinvesting, even if it's just $100 or a couple hundred dollars once a month or once a quarter. I love what you said."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "For sure, and it's simple to do. It's not like you have to add a pool every quarter or do something crazy. It's just simple things that you already have, just to make sure that they stay nice."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, because if I'm a guest staying in an Airbnb, I don't even want to think about the previous person who was using that towel, right? So having clean, nice, not stained linens, I think, is really important to me as a guest when I stay there. So it makes sense as the owner that you're providing that and you're reinvesting in that whenever you need to. And Dawson, how long have you been in business doing short-term rentals?"
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "Right at about four years now."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Awesome. So over the last four years, are there any trends or anything you've noticed about the short-term rental industry that has changed?"
+      }
+     ],
+     "who": "Paul Kelton"
+    }
+   ]
+  },
+  {
+   "t": "12:51",
+   "s": 771,
+   "heading": "Charleston's busy and slow seasons",
+   "paras": [
+    {
+     "parts": [
+      {
+       "text": "Changed, not so much. I got into it post-COVID. So I know that a lot of the COVID wave, that bubble, was crazy. I kind of got into it on that downward travel cycle, so I've been in the business as long as it's been pretty stagnant. There's definitely cyclical aspects to it on an annual basis. Obviously tourism, demand, seasonality and weather all play a factor in how busy or slow seasons may be. But in terms of an overall market cycle, I haven't seen anything super noticeably change. There's obviously tweaks to market changes every single day. But I can't say that I've personally been in it long enough to watch a market do a full cycle, and Airbnb not be a thing, and then turn around in 10 years and come back and be the greatest thing ever. I haven't been in it that long to say that I've seen that or have any experience with that over the past four years. But on an annual basis, there's definitely a demand cycle that you can easily track and see and prepare for ahead of time."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "And I think property location is a big factor on how much of an up and down that cycle looks like. Can you describe that a little bit?"
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah. If you're in a high-tourism area with year-round amenities and attractions, like, say, Key West, Florida, it's constantly sunny and 75 there year round, so that's always busy. But if you're somewhere where it snows nine months a year, you're going to see a way different demand pattern."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "In Charleston specifically, we have pretty nice weather, I'd say nine to ten months a year. So our tourism overall is pretty healthy. Definitely between March, April, and then September, October, you can really see that heavy busy season pick up. Spring break starts, school's out, it gets hot here, the beach is busy, the water's warm, sun's shining. So obviously during our summer months you can see a huge influx of tourism. Once it hits December, January, it starts to cool off, the beach gets cold, some local shops shut down for the off-season. Heck, it snows once every seven years here, except for the past three years."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, that's right."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "You can definitely see it slow down a little bit. So just looking at that overall weather cycle and typical tourism patterns, you can kind of plan ahead for lesser occupancy, or you can try to price accordingly, have a little bit lower rate, keep your occupancy high. It's one of those things that you play with in the off-season. I can keep rates high, lower my occupancy, and I can use this time to make those property improvements during the low season, so I'm not losing high-month revenue. Or, if you don't have anything going on, you can just drop those rates, keep your occupancy high, try to maintain your monthly average cash flow, and just play the field based on how your properties perform throughout the year."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, it's a great point, doing the property renovations during the low season, right? It's something you don't think about unless you're actually operating in the field. So I love that."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, nobody wants to ever do them, but it's a harder pill to swallow whenever you have to shut down all of July to do something major when you could have done it in December and lose a couple hundred bucks versus a couple thousand."
+      }
+     ],
+     "who": "Dawson Luthman"
+    }
+   ]
+  },
+  {
+   "t": "15:47",
+   "s": 947,
+   "heading": "What the live event would cover",
+   "paras": [
+    {
+     "parts": [
+      {
+       "text": "Yeah, I would imagine it changes the annual economics, shutting down in the high-revenue months. So I guess, talking about the event specifically, do you think we'll be able to walk through the different areas of town and where we're seeing demand, and where we're seeing short-term rentals perform better than other areas?"
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, for sure. If you have a green screen or a projector, a map or something that we can walk through visually, I think that'd be helpful. I know a lot of people like to talk neighborhood-specific about Charleston. I don't think it's that specific on the short-term space. I think that if you have a general area, say parts of West Ashley or parts of downtown, that's sufficient, but to dive into a specific neighborhood, I don't think that's quite necessary."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "I think that overall, for tourism coming into Charleston, as long as the general location suffices, they're not looking for exact neighborhood specifics as much as on the real estate side, where you and my wife are at. People are looking neighborhood specific there. They want to know the ins and outs of that neighborhood, because they're going to live there. But for the sake of tourism, I think that general consensus is healthy enough to give people a pretty good idea. I'm good to do whatever you see fit, but I don't think that, for the sake of time, it would be advantageous to dive into every single neighborhood in Charleston."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "We don't need to go neighborhood by neighborhood. We'll just talk about general areas."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, like downtown, West Ashley."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "Yeah, just that kind of stuff. And then what type of person do you feel will take away the most from this GRID event?"
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "I hope that everybody takes something away from it, whether it's good or bad. I hope that it gets people talking. I think short-term rentals are an amazing thing to have. It helps tourism, helps the economy. There's definitely plenty of flaws with them, but there's flaws with every business. So I hope that everybody takes some information away, weighs their asset, sees what they have."
+      }
+     ],
+     "who": "Dawson Luthman"
+    },
+    {
+     "parts": [
+      {
+       "text": "I think real estate agents, hopefully, will benefit the most from this. They're the ones that are actively sourcing clients to either buy or sell properties. So I hope that this information helps them either persuade people to continue to hold their asset and let it appreciate and keep making money with the proper tools in place, or, if they have a new buyer coming into the market, gives them the knowledge and the wherewithal to either A, get the right resources to make a good investment, or B, have the knowledge themselves from this meeting to inform their clients in a super quick manner. Because I know that time is of the essence sometimes whenever you're working with individual clients on a hot deal or a good lead in the area."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "I hope that the information within this meeting comes out in a way that benefits everybody, but I hope it really just overall informs the market on how certain areas work, what the overall setup is. It's really not as scary as people make it sound. There's a ton of competition in Charleston, but the competition is good. It's just a matter of using the right tools and software and pricing and systems to make yourself stand out and succeed."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Totally agree. Competition is so good, it means that it's a healthy market. Having good competition is one of the best things ever. And one thing I always like to say, too, especially when we do these very niche events, like short-term rentals or mobile home parks: even for people who are doing long-term rental investing or house flipping, or whatever they're doing on their specific strategy, there's always connections that you can make or things you can take away from how Dawson is operating short-term rentals. There's that one gold nugget that you can put into your flipping business, and that takes you to the next level."
+      }
+     ],
+     "who": "Paul Kelton"
+    },
+    {
+     "parts": [
+      {
+       "text": "So I think it's really cool for a diverse audience to come and just listen and find that one gold nugget that really helps them out. And you just never know what type of connections you can make. So Dawson, I really appreciate you making the time and coming and sharing your knowledge today and at our future GRID event. So we'll send this out, and I look forward to seeing you there."
+      }
+     ]
+    },
+    {
+     "parts": [
+      {
+       "text": "Perfect. That sounds good. I'm excited for it."
+      }
+     ],
+     "who": "Dawson Luthman"
+    }
+   ]
+  }
+ ]
+}

@@ -7,6 +7,11 @@ Last updated: 2026-10-07 (Session 5 – engagement plan, Priority 0 started)
 
 ---
 
+## Video pages (2026-12-30)
+
+- [x] `/videos` and `/videos/[slug]`: one page per full YouTube video with a short answer, key points and transcript. Words live in `data/videos/*.json` (no styling), the look is in `src/pages/videos/`.
+- [ ] Add a page only after Paul has read it. The list and sitemap show only pages that have a JSON file.
+
 ## Link-in-bio and lead forms (2026-10-30)
 
 - [x] `/links` replaces linktr.ee/pk_chs (same links + Market Monday, off-market, valuation). `/link`, `/bio` redirect. Contact card at `/paul-kelton.vcf`.

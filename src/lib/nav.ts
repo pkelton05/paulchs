@@ -11,8 +11,8 @@ export const mainNav: NavItem[] = [
   { label: "GRID", href: "/grid", live: true },
 ];
 
-// The footer repeats the main nav and adds About.
-export const footerNav: NavItem[] = [...mainNav, { label: "About", href: "/about", live: true }];
+// The footer repeats the main nav and adds Videos and About.
+export const footerNav: NavItem[] = [...mainNav, { label: "Videos", href: "/videos", live: true }, { label: "About", href: "/about", live: true }];
 
 export const sendTheDeal: NavItem = { label: "Send me the deal", href: "/send-the-deal", live: true };
 

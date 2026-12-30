@@ -17,7 +17,7 @@ A personal brand site for Paul Kelton, an investment property agent in Charlesto
 ## 2. Brand
 
 - **Domain:** paulchs.com (primary). paulkelton.com 301-redirects to the homepage. charlestoninvestoragent.com 301-redirects to /investor-friendly-agent-charleston.
-- **Wordmark / identity:** matches Instagram and Threads handle **paul_charleston**. Because "CHS" is not obvious to out-of-state readers, the word "Charleston" must appear in the wordmark area or headline of every page.
+- **Wordmark / identity:** the wordmark is **Paul Kelton** in Libre Caslon Display with "Charleston investment property agent" under it (Line drawing look, picked by Paul 2026-12-30). His Instagram and Threads handle is paul_charleston. Because "CHS" is not obvious to out-of-state readers, the word "Charleston" must appear in the wordmark area or headline of every page.
 - **Title line:** Paul Kelton | Investor-Friendly Agent
 - **Positioning line:** Charleston investment property agent
 - **Primary CTA:** "Send me the deal" – used on buttons site-wide. It opens the contact form (address, a few details, optional photo upload) and offers call/text.
@@ -133,7 +133,15 @@ Paul also has a direct-to-seller acquisition landing page (steve-buys-apartments
 
 ## 10. Design direction
 
-Follow the frontend-design guidance for craft. Direction for this brand:
+**Current look: Line drawing** (picked by Paul, 2026-12-30). Tokens are in `src/styles/tokens.css`.
+
+- Navy ink on white, with haint blue only as an accent: doors and porch ceilings in the drawings, the underline of the current page. One pale band (`--haint`) and one navy footer per page.
+- Libre Caslon Display for headings, big numbers and the wordmark, always at weight 400. Public Sans for everything else.
+- 1px rules, 2px corners, no shadows, no gradients, no icons.
+- The drawings are in `public/art` and go on the page with `src/components/Drawing.astro`: a street for the homepage, link pages and forms, one building for inside pages.
+- Charleston Market Monday keeps its own newspaper look so it matches the newsletter.
+
+The original brief for the design follows.
 
 - **Feel:** credible local operator who knows the numbers. Clean, calm, lots of white space, real photography. It should feel like Charleston without being a tourism site – no Rainbow Row clichés, no pineapple fountains, no stock skylines.
 - **Palette inspiration:** the working Lowcountry rather than the postcard. Ideas to explore: haint blue (porch ceilings), pluff mud brown, marsh grass green, oyster-shell/tabby off-white. Choose 4–6 named hex values and record them in `src/styles/tokens.css`. Avoid the common generated defaults: warm cream backgrounds near #F4F1EA with terracotta accents, near-black with a neon accent.

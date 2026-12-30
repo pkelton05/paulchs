@@ -3,7 +3,8 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import CtaBlock from "../../components/CtaBlock.astro";
-import { areas, COUNTIES, countySlug, fmt, asOfLabel, MIN_MF_SALES } from "../../lib/areas";
+import Drawing from "../../components/Drawing.astro";
+import { areas, COUNTIES, countySlug } from "../../lib/areas";
 import site from "../../../data/site.json";
 
 const entries = await getCollection("areas");
@@ -12,21 +13,24 @@ const pageFor = (slug: string) => entries.find((e) => e.id === slug);
 const byCounty = COUNTIES.map((county) => ({
   county,
   areas: areas
-    .filter((a) => a.county === county)
+    .filter((a) => a.county === county && pageFor(a.slug)) // only areas with a guide
     .sort((a, b) => a.area_number - b.area_number),
-}));
-const latest = areas.map((a) => a.as_of).filter(Boolean).sort().at(-1) ?? null;
+})).filter((c) => c.areas.length > 0);
+const sales = (a: (typeof areas)[number]) => a.closed_sales?.n_12mo as number | null | undefined;
+const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const window = byCounty.flatMap((c) => c.areas).find((a) => sales(a))?.window as { from: string; to: string } | undefined;
 ---
 
 <BaseLayout
   title="Charleston Investment Property by Area | Prices and Rents | Paul Kelton"
-  description="Every Charleston, Dorchester, and Berkeley County MLS area with small multifamily prices, rents, and price per door."
+  description="Guides to Charleston, Dorchester, and Berkeley County MLS areas, with sales per year, prices, and rents for small multifamily and rental property."
 >
   <section class="wrap head">
     <Breadcrumb items={[{ label: "Charleston" }]} />
     <h1>Charleston, area by area.</h1>
-    <p class="lead">Prices, rents, and what to check before you buy, for every MLS area in the tri-county. Updated monthly.</p>
+    <p class="lead">Sales, prices, rents, and what to check before you buy, one part of the tri-county at a time. Updated monthly.</p>
   </section>
+  <Drawing name="street" size="band" />
 
   {
     byCounty.map(({ county, areas: list }) => (
@@ -35,27 +39,21 @@ const latest = areas.map((a) => a.as_of).filter(Boolean).sort().at(-1) ?? null;
           <h2 id={`${countySlug(county)}-h`}>{county} County</h2>
           <ul role="list" class="area-list">
             {list.map((a) => {
-              const page = pageFor(a.slug);
-              const mfOk = typeof a.mf?.median_price === "number" && (a.mf?.sales_12mo ?? 0) >= MIN_MF_SALES;
+              const page = pageFor(a.slug)!;
+              const n = sales(a);
               return (
                 <li>
                   <div class="name">
                     <span class="num">{a.area_number}</span>
-                    {page ? <a href={`/charleston/${a.slug}`}>{page.data.name}</a> : <span>{a.name}</span>}
+                    <a href={`/charleston/${a.slug}`}>{page.data.name}</a>
                   </div>
-                  <p class="summary">{page ? page.data.summary : "Guide coming soon."}</p>
-                  <p class="figure">
-                    {a.as_of ? (
-                      mfOk ? (
-                        <>
-                          <span class="value">{fmt.money(a.mf.median_price as number)}</span>
-                          <span class="label">median 2–4 unit sale</span>
-                        </>
-                      ) : (
-                        <span class="label">2–4 unit buildings rarely trade here</span>
-                      )
-                    ) : null}
-                  </p>
+                  <p class="summary">{page.data.summary}</p>
+                  {n && (
+                    <p class="figure">
+                      <span class="value">{n.toLocaleString("en-US")}</span>
+                      <span class="label">sales a year</span>
+                    </p>
+                  )}
                 </li>
               );
             })}
@@ -65,8 +63,11 @@ const latest = areas.map((a) => a.as_of).filter(Boolean).sort().at(-1) ?? null;
     ))
   }
 
-  {latest && (
-    <p class="wrap source">Last 12 months of MLS closed sales · Data as of {asOfLabel(latest)} · {site.mls_attribution}</p>
+  {window && (
+    <p class="wrap source">
+      Sales a year counts every closing in the Charleston MLS from {day(window.from)} to {day(window.to)}: houses, townhomes, condos,
+      and multifamily buildings. {site.mls_attribution}
+    </p>
   )}
 
   <CtaBlock heading="Looking at a building somewhere in the tri-county?" line="Send me the address. I'll tell you what it rents for and what I'd check first." withCall where="charleston_index" />
@@ -110,12 +111,9 @@ const latest = areas.map((a) => a.as_of).filter(Boolean).sort().at(-1) ?? null;
     flex-direction: column;
   }
   .figure .value {
-    font-family: var(--font-num);
-    font-weight: 600;
-    font-size: 1.5rem;
-    background: var(--haint);
-    padding: 0.1rem 0.5rem;
-    align-self: flex-start;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
   }
   .figure .label {
     font-size: var(--text-small);

@@ -85,6 +85,8 @@ function computeArea(pull) {
 
   return {
     record: {
+      // Every closed sale in the area, any size: the count shown on /charleston. Null when it wasn't pulled.
+      closed_sales: { n_12mo: pull.closed_all?.n ?? null, pulled_on: pull.pulled_on },
       mf,
       sfr,
       rents,
@@ -97,6 +99,7 @@ function computeArea(pull) {
         "Charleston Trident MLS (FlexMLS) closed sales, property type B (multifamily), CloseDate in window, 2–4 units by NumberOfUnitsTotal",
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window",
         `Charleston Trident MLS (FlexMLS) active 2–4 unit listings on ${pull.pulled_on} for months of inventory`,
         `Comparison windows: ${pull.windows.prev.join(" to ")} (1-year) and ${pull.windows.y5.join(" to ")} (5-year)`,
       ],

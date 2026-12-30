@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Drawing from "../components/Drawing.astro";
 import ProofStrip from "../components/ProofStrip.astro";
 import Testimonial from "../components/Testimonial.astro";
 import CtaBlock from "../components/CtaBlock.astro";
@@ -30,20 +31,23 @@ const jsonLd = {
 const ways = [
   {
     link: pageLinks.investing,
+    art: "fourplex",
     title: "Investing",
     body: "Duplexes up to 49-unit buildings. I underwrite like an owner, because I see owner-level numbers every day.",
   },
   {
     link: pageLinks.firstBuilding,
+    art: "duplex",
     title: "Your first building",
     body: "Live in one unit and rent the rest. It's the most common first step I see, and the one I'd take again.",
   },
   {
     link: pageLinks.selling,
+    art: "single-house",
     title: "Selling",
     body: "I know who's buying Charleston income property right now and what they'll pay for it.",
   },
-];
+] as const;
 ---
 
 <BaseLayout
@@ -53,37 +57,30 @@ const ways = [
   mentionsTide
 >
   <section class="hero">
-    <div class:list={["wrap", "hero-grid", { "has-media": reviewMode }]}>
-      <div>
-        <h1>Charleston investment property, with real numbers.</h1>
-        <p class="lead">I help investors buy, sell, and hold duplexes, small multifamily, and rental property across the tri-county.</p>
-        <div class="hero-buttons">
-          {sendTheDeal.live && <a class="btn" href={sendTheDeal.href}>{sendTheDeal.label}</a>}
-          {
-            pageLinks.areas.live ? (
-              <a class="btn btn--quiet" href={pageLinks.areas.href}>{pageLinks.areas.label}</a>
-            ) : (
-              <a class="btn btn--quiet" href={smsHref} data-event="text_tap" data-where="hero">Text Paul</a>
-            )
-          }
-        </div>
+    <div class="wrap">
+      <h1>Charleston investment property, with real numbers.</h1>
+      <p class="lead">I help investors buy, sell, and hold duplexes, small multifamily, and rental property across the tri-county.</p>
+      <div class="hero-buttons">
+        {sendTheDeal.live && <a class="btn" href={sendTheDeal.href}>{sendTheDeal.label}</a>}
+        {
+          pageLinks.areas.live ? (
+            <a class="btn btn--quiet" href={pageLinks.areas.href}>{pageLinks.areas.label}</a>
+          ) : (
+            <a class="btn btn--quiet" href={smsHref} data-event="text_tap" data-where="hero">Text Paul</a>
+          )
+        }
       </div>
-      {
-        reviewMode && (
-          <div class="hero-media">
-            <span class="placeholder">[PHOTO – need from Paul: Paul on a property, or a GRID podcast still. Real photo, no stock.]</span>
-          </div>
-        )
-      }
     </div>
+    <Drawing name="street" size="hero" alt="Line drawing of a Charleston street: a fourplex, a single house with side porches and a duplex" />
   </section>
 
   <ProofStrip />
 
   <section class="section" aria-labelledby="story">
-    <div class="wrap story-grid">
-      <div>
+    <div class="wrap">
+      <div class="story">
         <h2 id="story">I work inside these buildings every day</h2>
+        <div>
         <p>
           I got into real estate through rental property, and I still spend most of my days inside it. My property
           management company, Tide, takes care of {doors} doors across Charleston. So when I tell you what the
@@ -96,21 +93,21 @@ const ways = [
         </p>
         <p>That's how I work with investors. Plain talk, real numbers, and no pressure to buy anything that doesn't pencil.</p>
         {reviewMode && <p class="placeholder">[NEED from Paul: your own origin story – how you started, your first deal – to replace or extend the first sentence.]</p>}
+        </div>
       </div>
 
-      <div>
-        <h2 id="ways">How I help</h2>
-        <ul role="list" class="ways" aria-labelledby="ways">
+      <h2 id="ways" class="ways-title">How I help</h2>
+      <ul role="list" class="ways" aria-labelledby="ways">
           {
             ways.map((w) => (
               <li>
+                <Drawing name={w.art} />
                 <h3>{w.link.live ? <a href={w.link.href}>{w.title}</a> : w.title}</h3>
                 <p>{w.body}</p>
               </li>
             ))
           }
-        </ul>
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -128,11 +125,11 @@ const ways = [
   </section>
   )}
 
-  <section class="section" aria-labelledby="areas">
+  <section class="section pale" aria-labelledby="areas">
     <div class="wrap split">
       <div>
-        <h2 id="areas">Every corner of the tri-county, with the numbers</h2>
-        <p>Prices, rents, and price per door for each MLS area, from downtown to Moncks Corner. Updated monthly.</p>
+        <h2 id="areas">Around the <span class="nowrap">tri-county</span>, with the numbers</h2>
+        <p>Sales, prices, and rents for each area I cover, from downtown to Moncks Corner. Updated monthly.</p>
         {pageLinks.areas.live && <p><a href={pageLinks.areas.href}>See all Charleston areas</a></p>}
       </div>
       <div>
@@ -152,71 +149,79 @@ const ways = [
 
 <style>
   .hero {
-    padding-block: var(--space-4) var(--space-3);
+    padding-top: var(--space-4);
+    text-align: center;
   }
-  .hero-grid {
-    display: grid;
-    gap: var(--space-4);
-    align-items: center;
+  .hero h1 {
+    font-size: var(--text-hero);
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+  .hero .lead {
+    max-width: 38rem;
+    margin-inline: auto;
   }
   .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
+    justify-content: center;
+    gap: 0.75rem;
+    margin-block: var(--space-3);
   }
   .hero-buttons .btn {
-    flex: 1 1 12rem;
-  }
-  .hero-media .placeholder {
-    aspect-ratio: 4 / 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-  @media (min-width: 48rem) {
-    .hero-buttons .btn {
-      flex: 0 0 auto;
-    }
+    padding-inline: 1.15rem;
   }
   @media (min-width: 60rem) {
     .hero {
-      padding-block: var(--space-5) var(--space-4);
+      padding-top: 3.75rem;
     }
-    .hero-grid.has-media {
-      grid-template-columns: 3fr 2fr;
+    .hero-buttons .btn {
+      padding-inline: 1.5rem;
     }
   }
 
-  .story-grid,
+  .story,
   .split {
+    display: grid;
+    gap: var(--space-2) var(--space-5);
+  }
+  .split {
+    row-gap: var(--space-4);
+  }
+  .story > div > p {
+    max-width: none;
+  }
+  .ways-title {
+    margin-top: var(--space-5);
+  }
+  .ways {
     display: grid;
     gap: var(--space-4);
   }
-  @media (min-width: 60rem) {
-    .story-grid {
-      grid-template-columns: 3fr 2fr;
-      gap: var(--space-5);
-    }
-    .split {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-5);
-    }
-  }
-
-  .ways li {
-    padding-block: var(--space-2);
-    border-top: 1px solid var(--rule);
-  }
-  .ways li:last-child {
-    border-bottom: 1px solid var(--rule);
+  .ways li > :global(.drawing) {
+    margin-bottom: var(--space-2);
   }
   .ways h3 {
     margin-bottom: 0.35rem;
   }
   .ways p {
     margin: 0;
+  }
+  .pale {
+    background: var(--haint);
+    border-top: 0 !important;
+  }
+  @media (min-width: 60rem) {
+    .story {
+      grid-template-columns: 1fr 1.3fr;
+    }
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ways {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5) 3.5rem;
+    }
   }
 
   .quotes {

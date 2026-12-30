@@ -5,8 +5,8 @@ const { tone = "dark" } = Astro.props;
 ---
 
 <a href="/" class:list={["wordmark", tone]}>
-  <span class="handle">{site.handle}</span>
-  <span class="sub">{site.name} · Charleston</span>
+  <span class="name">{site.name}</span>
+  <span class="sub">{site.positioning_line}</span>
 </a>
 
 <style>
@@ -18,14 +18,13 @@ const { tone = "dark" } = Astro.props;
     color: var(--pluff);
   }
   .wordmark.light { color: var(--oyster); }
-  .handle {
-    font-family: var(--font-num);
-    font-weight: 600;
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1;
   }
   .sub {
-    font-size: 0.9375rem;
-    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+    margin-top: 0.3rem;
   }
 </style>

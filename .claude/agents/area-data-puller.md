@@ -23,6 +23,8 @@ Read `docs/AREAS.md` for the exact `mls_value` of each area. Use it verbatim.
 3. **Rents**: type `D`, status `Rented`, `cur` window, add `And ClosePrice Gt 100` (drops $0 and junk rows). Buckets: `BedsTotal Eq 1`, `Eq 2`, `Eq 3`, `Ge 4`. For each: n and median ClosePrice (rank lookup; if n ≤ 25 just read the single sorted page). ClosePrice is monthly rent.
 4. **Active 2–4 unit listings**: type `B`, status `Active`, `NumberOfUnitsTotal Bt 2,4`; record `total_entries`.
 
+5. **All closed sales (count only)**: types `A` and `B` together, status `Closed`, `cur` window, `_limit=1`; record `total_entries` as `closed_all.n`.
+
 ## Output: `data/raw/pull-<slug>.json` (one file per area, exactly this shape)
 ```json
 {
@@ -45,6 +47,7 @@ Read `docs/AREAS.md` for the exact `mls_value` of each area. Use it verbatim.
     "4br_plus": { "n": 0, "median": 0, "rank_rows": [] }
   },
   "active_2_4": 0,
+  "closed_all": { "n": 0 },
   "notes": []
 }
 ```

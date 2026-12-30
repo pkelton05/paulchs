@@ -1,0 +1,51 @@
+---
+// The list of coming GRID events, for /grid and the first button on /links.
+// Puts the built-in list (data/links.json) on the page and adds
+// window.gridEvents(show): it calls show(events) right away with that list,
+// then again with the live list from Meetup (api/grid-events.js) if it can be
+// read. Events that are over are always left out.
+import data from "../../data/links.json";
+
+// "<" is escaped so an event title can never close the script tag.
+const eventsJson = JSON.stringify(data.events).replace(/</g, "\\u003c");
+---
+
+<script is:inline type="application/json" id="grid-events" set:html={eventsJson} />
+<script is:inline>
+  window.gridEvents = function (show) {
+    var saved = JSON.parse(document.getElementById("grid-events").textContent);
+    var coming = function (list) {
+      return list.filter(function (e) {
+        return new Date(e.ends) > new Date();
+      });
+    };
+    show(coming(saved));
+    fetch("/api/grid-events")
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        // Meetup decides which events there are, when, and where. The built-in
+        // list adds the short title, summary, speaker, and host.
+        show(
+          coming(d.events).map(function (e) {
+            var s = saved.filter(function (x) {
+              return x.url === e.url;
+            })[0];
+            if (!s) return e;
+            var number = /\d+/.exec(e.place || "");
+            var moved = number && s.place.indexOf(number[0]) < 0;
+            return {
+              name: e.name, day: e.day, time: e.time, starts: e.starts, ends: e.ends, url: e.url,
+              place: moved ? e.place : s.place, about: s.about || e.about,
+              title: s.title, where: !moved && s.day === e.day && s.time === e.time ? s.where : null, speaker: s.speaker, host: s.host,
+            };
+          }),
+        );
+      })
+      .catch(function () {
+        // Meetup can't be read right now: the built-in list stays.
+      });
+  };
+</script>

@@ -1,0 +1,46 @@
+---
+// The site's line drawings (public/art/*.svg). "street" is the full-width row
+// of a fourplex, a single house and a duplex. The other three are one building.
+interface Props {
+  name: "street" | "fourplex" | "single-house" | "duplex";
+  /** Leave empty when the drawing is decoration next to text that says the same. */
+  alt?: string;
+  /** hero: homepage height. band: a lower strip for inside pages. */
+  size?: "hero" | "band" | "spot";
+}
+const { name, alt = "", size = "spot" } = Astro.props;
+const dims = { street: [1600, 620], fourplex: [400, 390], "single-house": [366, 492], duplex: [380, 290] }[name];
+---
+
+<img class:list={["drawing", size]} src={`/art/${name}.svg`} alt={alt} width={dims[0]} height={dims[1]} loading={size === "spot" ? "lazy" : "eager"} />
+
+<style>
+  .drawing {
+    display: block;
+    max-width: none;
+  }
+  .hero,
+  .band {
+    width: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .hero {
+    height: max(19.5rem, 38.75vw);
+    max-height: 48rem;
+  }
+  .band {
+    height: max(11.5rem, min(34vw, 24rem));
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  .spot {
+    width: auto;
+    height: 9.5rem;
+  }
+  @media (min-width: 60rem) {
+    .spot {
+      height: 13rem;
+    }
+  }
+</style>

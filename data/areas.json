@@ -8,6 +8,10 @@
       "mls_area": "51 - Peninsula Charleston Inside of Crosstown",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 475,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": 1281000,
         "p25": 888000,
@@ -81,7 +85,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -91,6 +96,10 @@
       "mls_area": "52 - Peninsula Charleston Outside of Crosstown",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 210,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": 1091000,
         "p25": 928000,
@@ -163,7 +172,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -173,6 +183,10 @@
       "mls_area": "11 - West of the Ashley Inside I-526",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 485,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": 474000,
         "p25": 369000,
@@ -245,7 +259,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -255,6 +270,10 @@
       "mls_area": "12 - West of the Ashley Outside I-526",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 849,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": null,
         "p25": null,
@@ -327,7 +346,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -374,6 +394,10 @@
       "mls_area": "21 - James Island",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 677,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": 775000,
         "p25": 550000,
@@ -446,7 +470,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -538,6 +563,10 @@
       "mls_area": "23 - Johns Island",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 793,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": null,
         "p25": null,
@@ -608,7 +637,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -766,6 +796,10 @@
       "mls_area": "31 - North Charleston Inside I-526",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 408,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": 385000,
         "p25": 314000,
@@ -839,7 +873,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -849,6 +884,10 @@
       "mls_area": "32 - N.Charleston, Summerville, Ladson, Outside I-526",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 764,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": null,
         "p25": null,
@@ -923,7 +962,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -1015,6 +1055,10 @@
       "mls_area": "42 - Mt Pleasant S of IOP Connector",
       "county": "Charleston",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 945,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": null,
         "p25": null,
@@ -1087,7 +1131,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -1325,6 +1370,10 @@
       "mls_area": "61 - N. Chas/Summerville/Ladson-Dor",
       "county": "Dorchester",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 729,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": 355000,
         "p25": 345000,
@@ -1398,7 +1447,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -1408,6 +1458,10 @@
       "mls_area": "62 - Summerville/Ladson/Ravenel to Hwy 165",
       "county": "Dorchester",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 613,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": 558000,
         "p25": 288000,
@@ -1480,7 +1534,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -1609,6 +1664,10 @@
       "mls_area": "71 - Hanahan",
       "county": "Berkeley",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 222,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": null,
         "p25": null,
@@ -1681,7 +1740,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {
@@ -1771,6 +1831,10 @@
       "mls_area": "73 - G. Cr./M. Cor. Hwy 17A-Oakley-Hwy 52",
       "county": "Berkeley",
       "tier": "A",
+      "closed_sales": {
+        "n_12mo": 506,
+        "pulled_on": "2026-12-30"
+      },
       "mf": {
         "median_price": null,
         "p25": null,
@@ -1843,7 +1907,8 @@
         "Charleston Trident MLS (FlexMLS) closed sales, property type A, sub-type Single Family Detached",
         "Charleston Trident MLS (FlexMLS) lease comps, property type D, status Rented, CloseDate in window; ClosePrice = monthly rent; grouped by BedsTotal",
         "Charleston Trident MLS (FlexMLS) active 2–4 unit listings on 2026-10-06 for months of inventory",
-        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)"
+        "Comparison windows: 2024-10-06 to 2025-10-05 (1-year) and 2020-10-06 to 2021-10-05 (5-year)",
+        "Charleston Trident MLS (FlexMLS) count of all closed sales, property types A (houses, townhomes, condos) and B (multifamily), CloseDate in window"
       ]
     },
     {

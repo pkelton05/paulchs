@@ -16,22 +16,44 @@ const needsVerify = (key: string) => (status[key] ?? "").startsWith("VERIFY");
       value={stat_rank.value}
       label={stat_rank.label}
       verify={needsVerify("stats.stat_rank")}
-      missing="[Ranking – need source from Paul]"
     />
   </div>
 </section>
 
 <style>
   .proof {
-    padding-block: var(--space-4);
+    padding-block: var(--space-2) var(--space-4);
   }
+  /* One ruled row, centered, in place of separate number boxes. */
   .grid {
     display: grid;
-    gap: 2px;
+  }
+  .grid > :global(.number-block) {
+    text-align: center;
+    text-wrap: balance;
+    padding: 1.4rem 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .grid > :global(.number-block:first-child) {
+    border-top-color: var(--pluff);
+  }
+  .grid > :global(.number-block:last-child) {
+    border-bottom: 1px solid var(--pluff);
   }
   @media (min-width: 48rem) {
     .grid {
       grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--pluff);
+    }
+    .grid > :global(.number-block) {
+      padding: 1.75rem 1.5rem;
+      border: 0;
+    }
+    .grid > :global(.number-block:last-child) {
+      border-bottom: 0;
+    }
+    .grid > :global(.number-block + .number-block) {
+      border-left: 1px solid var(--rule);
     }
   }
 </style>

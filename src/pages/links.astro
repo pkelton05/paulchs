@@ -3,6 +3,7 @@
 // One clear first tap (the next GRID meetup), then deals, then everything else.
 // Copy that changes (headline, numbers, events) is in data/links.json.
 import BioLayout from "../layouts/BioLayout.astro";
+import GridEvents from "../components/GridEvents.astro";
 import data from "../../data/links.json";
 import { site, telHref, smsHref } from "../lib/site";
 
@@ -23,9 +24,6 @@ const more: Item[] = [
   { label: "Instagram", href: site.social.instagram, external: true },
   { label: "Save my contact card", href: "/paul-kelton.vcf", download: "paul-kelton.vcf" },
 ];
-
-// "<" is escaped so an event title can never close the script tag.
-const eventsJson = JSON.stringify(data.events).replace(/</g, "\\u003c");
 ---
 
 <BioLayout
@@ -36,6 +34,7 @@ const eventsJson = JSON.stringify(data.events).replace(/</g, "\\u003c");
   <header class="top">
     <p class="name">Paul Kelton · {site.brokerage_name}</p>
     <h1>{data.headline}</h1>
+    <img src="/art/street.svg" alt="" width="1600" height="620" />
     <ul class="stats">
       {data.stats.map((s) => <li><strong>{s.value}</strong> {s.label}</li>)}
     </ul>
@@ -60,20 +59,19 @@ const eventsJson = JSON.stringify(data.events).replace(/</g, "\\u003c");
     }
   </ul>
 
-  <script is:inline type="application/json" id="grid-events" set:html={eventsJson} />
+  <GridEvents />
   <script is:inline>
-    // Show the first event that hasn't ended. With none left, or no
-    // JavaScript, the button keeps its general wording and Meetup link.
-    (function () {
-      var next = JSON.parse(document.getElementById("grid-events").textContent).filter(function (e) {
-        return new Date(e.ends) > new Date();
-      })[0];
+    // Show the first event that hasn't ended, from Meetup's own list when it
+    // can be read. With none left, or no JavaScript, the button keeps its
+    // general wording and Meetup link.
+    window.gridEvents(function (events) {
+      var next = events[0];
       if (!next) return;
       var a = document.getElementById("grid");
       a.href = next.url;
       a.querySelector(".label").textContent = "Next GRID meetup: " + next.day;
-      a.querySelector(".sub").textContent = next.title + " · " + next.where + " · Free";
-    })();
+      a.querySelector(".sub").textContent = (next.title || next.name) + " · " + (next.where || next.time) + " · Free";
+    });
   </script>
 
   <ul class="quick" aria-label="Reach Paul">

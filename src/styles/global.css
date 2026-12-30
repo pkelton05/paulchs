@@ -31,14 +31,15 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.15;
-  font-weight: 700;
+  font-family: var(--font-display);
+  line-height: 1.1;
+  font-weight: 400;
   margin: 0 0 var(--space-2);
   text-wrap: balance;
 }
-h1 { font-size: var(--text-h1); letter-spacing: -0.01em; }
+h1 { font-size: var(--text-h1); }
 h2 { font-size: var(--text-h2); }
-h3 { font-size: var(--text-h3); }
+h3 { font-size: var(--text-h3); line-height: 1.2; }
 
 p {
   margin: 0 0 var(--space-2);
@@ -94,9 +95,13 @@ ol[role="list"] {
 }
 
 .lead {
-  font-size: 1.25em;
-  line-height: 1.45;
+  font-size: 1.125em;
+  line-height: 1.55;
   color: var(--pluff-soft);
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .small {
@@ -135,25 +140,26 @@ ol[role="list"] {
   justify-content: center;
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
-  border: 2px solid var(--marsh);
-  border-radius: 4px;
+  border: 1px solid var(--marsh);
+  border-radius: 2px;
   background: var(--marsh);
   color: var(--white);
   font: inherit;
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 .btn:hover {
-  background: #324a24;
-  border-color: #324a24;
+  background: #2c435e;
+  border-color: #2c435e;
 }
 .btn--quiet {
-  background: transparent;
+  background: var(--white);
   color: var(--marsh);
 }
 .btn--quiet:hover {
-  background: rgba(61, 90, 44, 0.08);
+  background: var(--haint);
   color: var(--marsh);
 }
 
@@ -164,7 +170,7 @@ ol[role="list"] {
   padding: var(--space-2);
   font-size: var(--text-small);
   color: var(--pluff-soft);
-  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(43, 36, 32, 0.04) 10px 20px);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(27, 44, 64, 0.04) 10px 20px);
 }
 .verify {
   font-family: var(--font-sans);

@@ -1,51 +1,163 @@
 ---
-// SITE-CONTENT.md §10, engagement plan #2. The next event comes from
-// data/site.json → next_event (the same data as the event strip), and the
-// podcast link from site.social.grid_podcast.
+// GRID page. The next three events come from GRID's Meetup calendar: built in
+// from data/links.json, then refreshed in the visitor's browser from
+// api/grid-events.js (see components/GridEvents.astro).
 import PageLayout from "../layouts/PageLayout.astro";
+import GridEvents from "../components/GridEvents.astro";
 import ReviewOnly from "../components/ReviewOnly.astro";
+import data from "../../data/links.json";
 import { site, smsHref } from "../lib/site";
 
-type NextEvent = { date: string; title: string; url?: string | null } | null;
-const event = site.next_event as NextEvent;
+type Event = {
+  name: string;
+  day: string;
+  time: string;
+  place: string;
+  ends: string;
+  url: string;
+  about: string;
+  speaker?: string;
+  host?: string;
+};
+const next = (data.events as Event[]).filter((e) => new Date(e.ends) > new Date()).slice(0, 3);
 const podcast = site.social.grid_podcast;
 ---
 
 <PageLayout
-  title="GRID Charleston – Monthly Investor Meetup and Podcast | Paul Kelton"
-  description="GRID Charleston is a monthly meetup and podcast for Charleston real estate investors. Real deals, real numbers, no gurus."
+  title="GRID Charleston – Free Investor Meetups and Podcast | Paul Kelton"
+  description="GRID Charleston is a free meetup and podcast for Charleston real estate investors. See the next three events, what each one covers, and where to RSVP."
+  art="fourplex"
   h1="GRID Charleston"
-  lead="A monthly meetup and podcast for Charleston real estate investors. Real deals, real numbers, no gurus, no pitch."
+  lead="Free meetups and a podcast for Charleston real estate investors. Real deals, real numbers, no gurus, no sales pitch."
+  mentionsTide
 >
   <section aria-labelledby="next">
-    <h2 id="next">Next GRID</h2>
-    {
-      event ? (
-        <>
-          <p class="event">
-            <strong>{event.date}</strong> · {event.title}
-          </p>
-          {event.url && (
-            <p>
-              <a class="btn" href={event.url} data-event="event_click" data-where="grid">Save your seat</a>
+    <h2 id="next">Next events</h2>
+    <ol class="events" id="events" role="list" hidden={next.length === 0}>
+      {
+        next.map((e) => (
+          <li>
+            <p class="when">
+              <strong>{e.day}</strong> <span>{e.time}</span>
             </p>
-          )}
-        </>
-      ) : (
-        <>
-          <p>The next date isn't posted yet. Text me and I'll send it to you as soon as it's set.</p>
-          <p>
-            <a class="btn btn--quiet" href={smsHref} data-event="text_tap" data-where="grid">Text Paul</a>
-          </p>
-        </>
-      )
-    }
+            <div>
+              <h3>{e.name}</h3>
+              <p class="place">{e.place}</p>
+              <p class="about">{e.about}</p>
+              <p class="who" hidden={!e.speaker && !e.host}>
+                {e.speaker ? `Speaker: ${e.speaker}` : `Host: ${e.host ?? ""}`}
+              </p>
+              <a class="btn btn--quiet" href={e.url} rel="noopener" aria-label={`RSVP on Meetup: ${e.name}, ${e.day}`} data-event="event_click" data-where="grid">
+                RSVP on Meetup
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p id="no-events" hidden={next.length > 0}>
+      The next dates aren't posted yet. <a href={smsHref} data-event="text_tap" data-where="grid">Text me</a> and I'll send them to you as
+      soon as they're set.
+    </p>
+    <p class="all">
+      <a href={data.events_page} rel="noopener" data-event="event_click" data-where="grid_all">See every date on Meetup</a>
+    </p>
+    <template id="event">
+      <li>
+        <p class="when"><strong></strong> <span></span></p>
+        <div>
+          <h3></h3>
+          <p class="place"></p>
+          <p class="about"></p>
+          <p class="who"></p>
+          <a class="btn btn--quiet" rel="noopener" data-event="event_click" data-where="grid">RSVP on Meetup</a>
+        </div>
+      </li>
+    </template>
+    <GridEvents />
+    <script is:inline>
+      window.gridEvents(function (events) {
+        var list = document.getElementById("events");
+        if (!list) return;
+        var put = function (li, selector, text) {
+          var el = li.querySelector(selector);
+          el.textContent = text || "";
+          el.hidden = !text;
+        };
+        list.textContent = "";
+        events.slice(0, 3).forEach(function (e) {
+          var li = document.getElementById("event").content.cloneNode(true).firstElementChild;
+          put(li, "strong", e.day);
+          put(li, ".when span", e.time);
+          put(li, "h3", e.name);
+          put(li, ".place", e.place || "The address is on Meetup");
+          put(li, ".about", e.about);
+          put(li, ".who", e.speaker ? "Speaker: " + e.speaker : e.host ? "Host: " + e.host : "");
+          var a = li.querySelector("a");
+          a.href = e.url;
+          a.setAttribute("aria-label", "RSVP on Meetup: " + e.name + ", " + e.day);
+          list.appendChild(li);
+        });
+        list.hidden = !events.length;
+        document.getElementById("no-events").hidden = !!events.length;
+      });
+    </script>
   </section>
 
   <section aria-labelledby="what">
     <h2 id="what">What it is</h2>
     <p>
-      Once a month, a room full of local investors talks through real deals. Bring your questions and your numbers.
+      GRID Charleston is a local group built by investors, for investors. I started it in 2025 so people here could meet each other, learn from
+      each other, and do deals together.
+    </p>
+    <p>
+      Every event is free, and all experience levels are welcome. The meetings aren't sales pitches. Each one digs into a real topic or real
+      deals, with people who invest here.
+    </p>
+  </section>
+
+  <section aria-labelledby="ways">
+    <h2 id="ways">Three ways to get in the room</h2>
+    <dl>
+      <dt>The main night</dt>
+      <dd>
+        Usually the third Tuesday at 5:30 PM in Mount Pleasant. One investing topic each month, often with a local expert.
+      </dd>
+      <dt>Deals, Donuts & Coffee</dt>
+      <dd>
+        Usually the first Friday at 9 AM at Blum Coffee downtown. A quick look at the market, coffee, and a short session where people pitch
+        live deals.
+      </dd>
+      <dt>Real Estate 101</dt>
+      <dd>A class for people who are new to this, taught by Marcela Ruiz. A different topic each time.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="topics">
+    <h2 id="topics">What we covered in 2026</h2>
+    <ul class="points">
+      <li>1031 exchanges and taxes</li>
+      <li>Mobile home parks</li>
+      <li>Wholesaling</li>
+      <li>Short-term rentals</li>
+      <li>Liquidity and leverage</li>
+      <li>New construction</li>
+      <li>Growing rental income</li>
+      <li>Negotiating</li>
+      <li>Fixing and flipping</li>
+      <li>Estimating renovations</li>
+    </ul>
+    <p>
+      Missed one? <a href="https://www.youtube.com/gridinvestor" rel="noopener">GRID posts recordings on YouTube</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who runs it</h2>
+    <p>I host GRID with Marcela Ruiz and Elliot Sperling, who work with me at Matt O'Neill Real Estate.</p>
+    <p>
+      These partners help keep it free: Coastal Equity Group, Sweetgrass Capital, Mitchum Law Firm, Apollon Wealth, Matt O'Neill Real Estate,
+      and my own company, Tide Property Management.
     </p>
   </section>
 
@@ -59,13 +171,68 @@ const podcast = site.social.grid_podcast;
   }
 
   <ReviewOnly kind="need">
-    [NEED from Paul: next event date and RSVP link (data/site.json → next_event), podcast feed URL (site.social.grid_podcast),
-    3 recent episodes, past events, and photos from the room.]
+    [NEED from Paul: podcast feed URL (site.social.grid_podcast), 3 recent episodes, and photos from the room.]
   </ReviewOnly>
 </PageLayout>
 
 <style>
-  .event {
-    font-size: 1.25rem;
+  .events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--pluff);
+  }
+  .events li {
+    display: grid;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .events p {
+    margin: 0;
+  }
+  .when strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h3);
+    line-height: 1.15;
+  }
+  .events h3 {
+    margin: 0 0 var(--space-1);
+  }
+  .place,
+  .who {
+    color: var(--pluff-soft);
+  }
+  .events .about {
+    margin-block: var(--space-1);
+  }
+  .events .btn {
+    margin-top: var(--space-2);
+  }
+  .all {
+    margin-top: var(--space-2);
+  }
+  @media (min-width: 40rem) {
+    .events li {
+      grid-template-columns: 9.5rem 1fr;
+    }
+    .events .btn {
+      width: auto;
+    }
+  }
+  dt,
+  dd {
+    max-width: var(--measure);
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0 0 var(--space-2);
+  }
+  .events [hidden] {
+    display: none;
   }
 </style>

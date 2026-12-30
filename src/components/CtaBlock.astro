@@ -28,11 +28,16 @@ const { heading, line, withCall = false, where = "cta" } = Astro.props;
   .cta {
     padding-block: var(--space-5);
     border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+  .cta p {
+    margin-inline: auto;
   }
   .buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    justify-content: center;
+    gap: 0.75rem;
     margin-top: var(--space-3);
   }
 </style>

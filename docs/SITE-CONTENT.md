@@ -49,7 +49,7 @@ The last eight rows are Charleston-specific pages Dan has no equivalent for. The
 ## 2. Global elements
 
 ### Header
-- Wordmark: **paul_charleston** with "Paul Kelton · Charleston" beneath it. Final treatment is set in the design pass.
+- Wordmark: **Paul Kelton** with "Charleston investment property agent" beneath it.
 - Nav: Investing · Buying · Selling · Charleston areas · GRID (About in the footer) – per Paul's engagement plan, 2026-10-07
 - Right side: `Call` · `Text` · **Send me the deal** (button)
 
@@ -61,7 +61,7 @@ Driven by `data/site.json → next_event`. Pattern:
 `Call` · `Text` · `Send me the deal`
 
 ### Footer
-- paul_charleston wordmark
+- Paul Kelton wordmark
 - Paul Kelton, REALTOR® [VERIFY designation] · {{site.brokerage_line}} [VERIFY exact wording with broker-in-charge]
 - {{site.office_address}} · {{site.phone}} · {{site.email}}
 - Nav repeated
@@ -237,8 +237,10 @@ Dan's analyzer is a good model for the inputs. The Charleston version needs loca
 ## 10. GRID `/grid` (Phase 2)
 
 - H1: GRID Charleston
-- Line: A monthly meetup and podcast for Charleston real estate investors. Real deals, real numbers, no gurus.
-- Next event block (from site.json), past episodes list, sign-up link [NEED event platform and podcast links]
+- Line: Free meetups and a podcast for Charleston real estate investors. Real deals, real numbers, no gurus, no sales pitch.
+- Next events: the next three from GRID's Meetup calendar, with date, time, place, what it covers, speaker or host, and an RSVP link. The live list is `api/grid-events.js`; the backup list and the extra details are in `data/links.json → events`. `/links` uses the same list for its first button.
+- What it is, three ways to get in the room, topics covered, who runs it and the partners
+- Past episodes list [NEED podcast links]
 
 ---
 

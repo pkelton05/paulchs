@@ -1,5 +1,5 @@
 {
-  "_comment": "Everything that changes on /links and /collab lives here. Events: the page shows the first one that has not ended yet and falls back to the Meetup page when none are left, so an old date never shows. Copy dates and links from meetup.com/grid-charleston.",
+  "_comment": "Everything that changes on /links and /collab lives here. events: also feeds /grid. The live list comes from GRID's Meetup calendar (api/grid-events.js), so new dates show up without a change here. This list is the backup when Meetup can't be read, and it adds what the calendar leaves out (short title, place, speaker, host, a plain summary), matched by url. Past events drop off by themselves. Copy facts from meetup.com/grid-charleston.",
 
   "headline": "I help investors buy Charleston rentals.",
   "stats": [
@@ -12,31 +12,80 @@
   "events": [
     {
       "title": "Deals, Donuts & Coffee",
+      "name": "GRID Deals, Donuts, and Coffee",
       "day": "Fri, Jan 8",
+      "time": "9:00 to 10:00 AM",
       "where": "9 AM · Downtown",
+      "place": "Blum Coffee, 511 Meeting Street, Suite 201, Charleston",
+      "starts": "2027-01-08T09:00:00-05:00",
       "ends": "2027-01-08T10:00:00-05:00",
-      "url": "https://www.meetup.com/grid-charleston/events/317089398/"
+      "url": "https://www.meetup.com/grid-charleston/events/317089398/",
+      "about": "Coffee and casual networking for investors and agents, about 30 to 45 minutes. A pitch session starts at 9:45 AM. If you have a deal to pitch, message the hosts on Meetup to reserve a spot.",
+      "host": "Elliot Sperling"
     },
     {
       "title": "Estate planning for investors",
+      "name": "Leaving Your Legacy: Estate Planning for RE Investors",
       "day": "Tue, Jan 19",
+      "time": "5:30 to 7:30 PM",
       "where": "5:30 PM · Mount Pleasant",
+      "place": "1349 Old Georgetown Road, Mount Pleasant",
+      "starts": "2027-01-19T17:30:00-05:00",
       "ends": "2027-01-19T19:30:00-05:00",
-      "url": "https://www.meetup.com/grid-charleston/events/317847738/"
+      "url": "https://www.meetup.com/grid-charleston/events/317847738/",
+      "about": "What happens to your rentals when you're no longer here to manage them. Wills, trusts, ownership structures, and passing property to the next generation, whether you own one rental or many.",
+      "speaker": "Lenny Mitchum, real estate attorney and founder of Mitchum Law Firm"
     },
     {
       "title": "Real Estate Investing 101",
+      "name": "Real Estate Investing 101: The Rules, Players & Strategies You Need to Know",
       "day": "Sat, Jan 23",
+      "time": "10:00 AM to 12:00 PM",
       "where": "10 AM · Mount Pleasant",
+      "place": "1349 Old Georgetown Road, Mount Pleasant",
+      "starts": "2027-01-23T10:00:00-05:00",
       "ends": "2027-01-23T12:00:00-05:00",
-      "url": "https://www.meetup.com/grid-charleston/events/317847745/"
+      "url": "https://www.meetup.com/grid-charleston/events/317847745/",
+      "about": "For anyone new to investing. Who the key players are, the common strategies, what to ask before you go after a property, and how to look at returns, a team, and risk.",
+      "host": "Marcela Ruiz"
     },
     {
       "title": "Deals, Donuts & Coffee",
+      "name": "GRID Deals, Donuts, and Coffee",
       "day": "Fri, Feb 5",
+      "time": "9:00 to 10:00 AM",
       "where": "9 AM · Downtown",
+      "place": "Blum Coffee, 511 Meeting Street, Suite 201, Charleston",
+      "starts": "2027-02-05T09:00:00-05:00",
       "ends": "2027-02-05T10:00:00-05:00",
-      "url": "https://www.meetup.com/grid-charleston/events/317308378/"
+      "url": "https://www.meetup.com/grid-charleston/events/317308378/",
+      "about": "Coffee and casual networking for investors and agents, about 30 to 45 minutes. A pitch session starts at 9:45 AM. If you have a deal to pitch, message the hosts on Meetup to reserve a spot.",
+      "host": "Elliot Sperling"
+    },
+    {
+      "title": "Are Airbnbs still worth it?",
+      "name": "Airbnb on Trial: Are Short-Term Rentals Still Worth It in Charleston?",
+      "day": "Tue, Feb 16",
+      "time": "5:30 to 7:30 PM",
+      "where": "5:30 PM · Mount Pleasant",
+      "place": "1349 Old Georgetown Road, Mount Pleasant",
+      "starts": "2027-02-16T17:30:00-05:00",
+      "ends": "2027-02-16T19:30:00-05:00",
+      "url": "https://www.meetup.com/grid-charleston/events/317847765/",
+      "about": "Whether short-term rentals still pay in Charleston. Local rules, occupancy, operating costs, competition, and how to size up a property before you buy."
+    },
+    {
+      "title": "How to buy your first rental",
+      "name": "Offer to Keys: How to Buy Your First Rental Property, Step by Step",
+      "day": "Thu, Feb 25",
+      "time": "5:30 to 7:30 PM",
+      "where": "5:30 PM · Mount Pleasant",
+      "place": "1349 Old Georgetown Road, Mount Pleasant",
+      "starts": "2027-02-25T17:30:00-05:00",
+      "ends": "2027-02-25T19:30:00-05:00",
+      "url": "https://www.meetup.com/grid-charleston/events/317847770/",
+      "about": "Buying your first rental from start to finish. Setting a budget, picking a market, sizing up deals, financing, making the offer, and what happens before closing.",
+      "host": "Marcela Ruiz"
     }
   ],
 

@@ -6,6 +6,7 @@ import BaseLayout from "./BaseLayout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import NumberBlock from "../components/NumberBlock.astro";
 import CtaBlock from "../components/CtaBlock.astro";
+import Drawing from "../components/Drawing.astro";
 import { reviewMode } from "../lib/site";
 import {
   areaBySlug,
@@ -18,6 +19,7 @@ import {
   countySlug,
   attribution,
   MIN_CHANGE_SAMPLE,
+  MIN_MF_SALES,
 } from "../lib/areas";
 
 interface Props {
@@ -49,6 +51,8 @@ const rents: Record<string, any> = area.rents ?? {};
 const n = (v: unknown) => (typeof v === "number" ? v : null);
 const money = (v: unknown) => (typeof v === "number" ? fmt.money(v) : null);
 const period = "last 12 months";
+// The drawing matches the lead line: a duplex where small buildings sell, a house where they rarely do.
+const tradesSmall = (mf.sales_12mo ?? 0) >= MIN_MF_SALES;
 
 const mfSource = sourceLine(area, `MLS closed sales of 2–4 unit buildings, ${period} · ${mf.sales_12mo ?? 0} sales`);
 const sfrSource = sourceLine(area, `MLS closed sales of single-family detached homes, ${period} · ${sfr.sales_12mo ?? 0} sales`);
@@ -71,8 +75,8 @@ const changes = [
 ];
 
 const allAreas = await getCollection("areas");
-const built = new Set(allAreas.map((a) => a.id));
-const nearby = d.nearby.map((slug) => ({ slug, entry: allAreas.find((a) => a.id === slug), data: areaBySlug(slug) }));
+// Only areas that have a guide.
+const nearby = d.nearby.flatMap((slug) => allAreas.filter((a) => a.id === slug));
 const allHoods = await getCollection("neighborhoods");
 const hoodPages = new Set(allHoods.map((h) => h.id));
 const hoods = hoodsInArea(entry.id);
@@ -81,6 +85,7 @@ const hoods = hoodsInArea(entry.id);
 <BaseLayout title={d.title} description={description} noindex={d.draft}>
   <article>
     <header class="wrap area-head">
+      <div>
       <Breadcrumb
         items={[
           { label: "Charleston", href: "/charleston" },
@@ -90,6 +95,8 @@ const hoods = hoodsInArea(entry.id);
       />
       <h1>{d.name} – investment property guide</h1>
       {lead && <p class="lead">{lead}</p>}
+      </div>
+      <div class="art"><Drawing name={tradesSmall ? "duplex" : "single-house"} /></div>
     </header>
 
     <section class="wrap cards" aria-label={`${d.name} at a glance`}>
@@ -118,28 +125,29 @@ const hoods = hoodsInArea(entry.id);
       <div class="wrap">
         <h2 id="numbers">{d.name} by the numbers</h2>
 
-        <h3>2–4 unit buildings</h3>
-        <div class="grid grid-3">
-          <NumberBlock
-            value={(mf.sales_12mo ?? 0) >= 5 ? money(mf.median_price) : null}
-            label="median sale price"
-            missing="Rarely trades here"
-            source={mfSource}
-          />
-          <NumberBlock
-            value={(mf.sales_12mo ?? 0) >= 5 ? money(mf.price_per_door) : null}
-            label="median price per door"
-            missing="Not enough sales"
-            source={mfSource}
-          />
-          <NumberBlock
-            value={(mf.sales_12mo ?? 0) >= 5 && n(mf.p25) && n(mf.p75) ? `${money(mf.p25)}–\u200b${money(mf.p75)}` : null}
-            label="middle half of sales"
-            missing="Not enough sales"
-            size="compact"
-            source={mfSource}
-          />
-        </div>
+        {tradesSmall && (
+          <>
+            <h3>2–4 unit buildings</h3>
+            <div class="grid grid-3">
+              <NumberBlock
+                value={(mf.sales_12mo ?? 0) >= 5 ? money(mf.median_price) : null}
+                label="median sale price"
+                source={mfSource}
+              />
+              <NumberBlock
+                value={(mf.sales_12mo ?? 0) >= 5 ? money(mf.price_per_door) : null}
+                label="median price per door"
+                source={mfSource}
+              />
+              <NumberBlock
+                value={(mf.sales_12mo ?? 0) >= 5 && n(mf.p25) && n(mf.p75) ? `${money(mf.p25)}–\u200b${money(mf.p75)}` : null}
+                label="middle half of sales"
+                size="compact"
+                source={mfSource}
+              />
+            </div>
+          </>
+        )}
 
         <h3>Single-family homes</h3>
         <div class="grid grid-2">
@@ -147,53 +155,63 @@ const hoods = hoodsInArea(entry.id);
           <NumberBlock value={n(sfr.median_dom)?.toString() ?? null} label="median days on market, single-family" size="compact" source={sfrSource} />
         </div>
 
-        <h3>Rent by bedroom count</h3>
-        <div class="grid grid-4">
-          {
-            rentBeds.map(([key, label]) => (
-              <NumberBlock
-                value={money(rents[key])}
-                label={`${label}, per month`}
-                missing="Too few leases"
-                size="compact"
-                source={rentSourceFor(key)}
-              />
-            ))
-          }
-        </div>
+        {rentBeds.some(([key]) => typeof rents[key] === "number") && (
+          <>
+            <h3>Rent by bedroom count</h3>
+            <div class="grid grid-4">
+              {
+                rentBeds.map(([key, label]) => (
+                  <NumberBlock
+                    value={money(rents[key])}
+                    label={`${label}, per month`}
+                    size="compact"
+                    source={rentSourceFor(key)}
+                  />
+                ))
+              }
+            </div>
+          </>
+        )}
 
-        <h3>How fast it moves</h3>
-        <div class="grid grid-2">
+        <h3>How much sells and how fast</h3>
+        <div class="grid grid-3">
+          <NumberBlock
+            value={typeof area.closed_sales?.n_12mo === "number" ? area.closed_sales.n_12mo.toLocaleString("en-US") : null}
+            label="sales a year, all homes and buildings"
+            size="compact"
+            source={sourceLine(area, `All MLS closed sales of houses, townhomes, condos, and multifamily, ${period}`)}
+          />
           <NumberBlock
             value={(mf.sales_12mo ?? 0) >= 5 ? (n(mf.median_dom)?.toString() ?? null) : null}
             label="median days on market, 2–4 unit buildings"
-            missing="Not enough sales"
             size="compact"
             source={mfSource}
           />
           <NumberBlock
             value={typeof area.months_inventory === "number" ? area.months_inventory.toFixed(1) : null}
             label="months of inventory, 2–4 unit buildings"
-            missing={(mf.sales_12mo ?? 0) >= 5 && area.inventory_detail?.active_2_4_unit === 0 ? "None listed right now" : "Not enough sales"}
             size="compact"
             source={sourceLine(area, `Active 2–4 unit listings divided by monthly sales · ${area.inventory_detail?.active_2_4_unit ?? "–"} active`)}
           />
         </div>
 
-        <h3>Price change</h3>
-        <div class="grid grid-4">
-          {
-            changes.map((c) => (
-              <NumberBlock
-                value={c.v === null ? null : fmt.pct(c.v)}
-                label={c.label}
-                missing={`Too few sales to compare (under ${MIN_CHANGE_SAMPLE})`}
-                size="compact"
-                source={c.v === null ? undefined : sourceLine(area, `Median vs. the same 12 months ${c.label.includes("5-year") ? "five years earlier" : "a year earlier"} · ${c.n} sales then`)}
-              />
-            ))
-          }
-        </div>
+        {changes.some((c) => c.v !== null) && (
+          <>
+            <h3>Price change</h3>
+            <div class="grid grid-4">
+              {
+                changes.map((c) => (
+                  <NumberBlock
+                    value={c.v === null ? null : fmt.pct(c.v)}
+                    label={c.label}
+                    size="compact"
+                    source={c.v === null ? undefined : sourceLine(area, `Median vs. the same 12 months ${c.label.includes("5-year") ? "five years earlier" : "a year earlier"} · ${c.n} sales then`)}
+                  />
+                ))
+              }
+            </div>
+          </>
+        )}
         <p class="block-source">{attribution} Medians of closed MLS sales and leases. Changes compare the same 12-month window a year and five years earlier, shown only when both periods have {MIN_CHANGE_SAMPLE} or more sales.</p>
       </div>
     </section>
@@ -243,13 +261,7 @@ const hoods = hoodsInArea(entry.id);
             <h2 id="nearby">Nearby areas</h2>
             <ul class="nearby" role="list">
               {nearby.map((x) => (
-                <li>
-                  {x.entry && built.has(x.slug) ? (
-                    <a href={`/charleston/${x.slug}`}>{x.entry.data.name}</a>
-                  ) : (
-                    <span>{x.data?.name ?? x.slug}</span>
-                  )}
-                </li>
+                <li><a href={`/charleston/${x.id}`}>{x.data.name}</a></li>
               ))}
             </ul>
           </div>
@@ -268,6 +280,28 @@ const hoods = hoodsInArea(entry.id);
   .area-head .lead {
     max-width: 44rem;
   }
+  .area-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .art {
+    border-bottom: 1px solid var(--pluff);
+  }
+  .art :global(.spot) {
+    margin-inline: auto;
+  }
+  @media (min-width: 60rem) {
+    .area-head {
+      grid-template-columns: 1.7fr 1fr;
+      gap: var(--space-5);
+      align-items: end;
+      padding-block: var(--space-4) var(--space-4);
+    }
+    .art :global(.spot) {
+      height: 16rem;
+      margin-inline: auto;
+    }
+  }
   .cards {
     display: grid;
     gap: var(--space-3);
@@ -280,7 +314,7 @@ const hoods = hoodsInArea(entry.id);
     }
   }
   .card {
-    border-top: 3px solid var(--pluff);
+    border-top: 1px solid var(--pluff);
     padding-top: var(--space-2);
   }
   .card h2 {
@@ -293,15 +327,15 @@ const hoods = hoodsInArea(entry.id);
   .take :global(p) {
     max-width: var(--measure);
   }
-  .narrow {
-    max-width: 48rem;
+  .narrow > :global(*) {
+    max-width: 46rem;
   }
   h3 {
-    margin-top: var(--space-4);
+    margin-top: var(--space-3);
   }
   .grid {
     display: grid;
-    gap: 2px;
+    gap: 0 var(--space-4);
   }
   .grid > :global(*) {
     min-width: 0;

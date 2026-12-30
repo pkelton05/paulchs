@@ -1,72 +1,56 @@
 /* Design tokens – paulchs.com
-   Concept: haint blue means a number. Haint blue is used ONLY behind real
-   data (number blocks, proof stats). Nothing else on the site uses it. */
-
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible Mono";
-  src: url("/fonts/atkinson-hyperlegible-mono-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
+   Look: Line drawing. Charleston rental buildings drawn in navy ink on white,
+   with haint blue on the doors and porch ceilings. The drawings are in
+   public/art. Thin rules, square corners, no shadows, no color blocks other
+   than the pale band and the navy footer.
+   The color names are kept from the first look so every page still works. */
+@import "./fonts.css";
 
 :root {
-  /* Palette – the working Lowcountry */
-  --oyster: #eef0eb;   /* page background: oyster shell / tabby, cool not cream */
-  --pluff: #2b2420;    /* text: pluff mud. 13.3:1 on oyster */
-  --haint: #bfe0da;    /* number panels ONLY. pluff on haint 10.8:1 */
-  --marsh: #3d5a2c;    /* links, primary button. 6.8:1 on oyster, white on marsh 7.8:1 */
-  --piling: #1e3640;   /* footer, sticky bar, event strip. oyster on piling 11.0:1 */
-  --spartina: #c9a24a; /* rules and ticks ONLY – 2.1:1 on oyster, never text on light */
+  /* Palette */
+  --oyster: #ffffff;   /* page background */
+  --pluff: #1b2c40;    /* text and hard rules: navy ink. 14:1 on white */
+  --haint: #e6f1f2;    /* pale band behind a section or a number. ink on it 12:1 */
+  --marsh: #1b2c40;    /* links and primary button: the same navy ink */
+  --piling: #1b2c40;   /* footer, event strip */
+  --spartina: #a5d3d3; /* haint blue: accents only, never text on white */
 
   /* Derived */
-  --pluff-soft: #4a423c; /* secondary text, 9.3:1 on oyster */
-  --rule: #c9cdc4;       /* hairlines on oyster (decorative) */
+  --pluff-soft: #4a5a6b; /* secondary text, 7:1 on white */
+  --rule: #cdd6dc;       /* hairlines (decorative) */
   --white: #ffffff;
 
   /* Type */
-  --font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-num: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-num: var(--font-sans); /* small figures and timestamps. Big numbers use --font-display */
 
-  --text-body: 1.1875rem;   /* 19px mobile */
+  --text-body: 1.125rem;    /* 18px mobile */
   --text-small: 0.9375rem;  /* 15px – source lines, footer */
-  --text-h1: clamp(2.125rem, 1.4rem + 3.2vw, 3.5rem);
-  --text-h2: clamp(1.625rem, 1.25rem + 1.6vw, 2.25rem);
-  --text-h3: 1.3125rem;
-  --text-num: clamp(3rem, 2.2rem + 4vw, 5rem); /* 48–80px hero numbers */
+  --text-hero: clamp(2.625rem, 1.5rem + 4.6vw, 4.75rem);
+  --text-h1: clamp(2.375rem, 1.75rem + 2.7vw, 3.75rem);
+  --text-h2: clamp(2rem, 1.65rem + 1.5vw, 2.75rem);
+  --text-h3: 1.625rem;
+  --text-num: clamp(3.25rem, 2.6rem + 2.6vw, 4.5rem);
   --leading: 1.6;
 
   /* Space and layout */
-  --gutter: 1.25rem;
+  --gutter: 1.375rem;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
-  --space-5: 4rem;
+  --space-5: 4.5rem;
   --max: 70rem;      /* ~1120px */
   --measure: 38rem;  /* ~65 characters */
   --sticky-bar-h: 4rem;
 
-  --focus: 3px solid var(--marsh);
+  --focus: 3px solid #2f7f86;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --text-body: 1.25rem; /* 20px desktop */
+    --text-body: 1.1875rem; /* 19px desktop */
     --gutter: 2rem;
   }
 }

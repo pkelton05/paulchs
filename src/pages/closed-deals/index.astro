@@ -1,0 +1,218 @@
+---
+// Every closing Paul can share, newest first in each group. All of it is plain
+// text in the page, so search engines and AI tools can read it.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CtaBlock from "../../components/CtaBlock.astro";
+import Drawing from "../../components/Drawing.astro";
+import { site } from "../../lib/site";
+import { deals, GROUPS, money, monthYear, perUnit, privateDeals, sideLabel, sideLine } from "../../lib/deals";
+
+const groups = GROUPS.map((g) => ({ ...g, items: deals.filter((d) => d.group === g.id) })).filter((g) => g.items.length > 0);
+const recent = deals.filter((d) => d.group === "multifamily").slice(0, 3);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Closed deals",
+  url: new URL("/closed-deals", Astro.site).href,
+  author: { "@type": "Person", name: site.name, url: site.url },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: deals.map((d, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `${d.address}, ${d.city}, SC`,
+      url: new URL(`/closed-deals/${d.slug}`, Astro.site).href,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Closed Deals in Charleston, SC | Duplexes to Apartment Buildings | Paul Kelton"
+  description="My closed sales in and around Charleston, from duplexes and apartment buildings to houses and land. Price, date, and the basics on the property."
+  jsonLd={jsonLd}
+>
+  <section class="wrap head">
+    <Breadcrumb items={[{ label: "Closed deals" }]} />
+    <h1>Closed deals around Charleston.</h1>
+  </section>
+  <Drawing name="street" size="band" />
+
+  <section class="section" aria-labelledby="recent">
+    <div class="wrap">
+      <h2 id="recent">Latest buildings</h2>
+      <ul role="list" class="recent">
+        {
+          recent.map((d) => (
+            <li>
+              <h3><a href={`/closed-deals/${d.slug}`}>{d.address}</a></h3>
+              <p class="price">{money(d.price)}</p>
+              <p class="small soft">{d.kind} · {d.city} · {monthYear(d.closed)}</p>
+              <p>{d.story}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="all">
+    <div class="wrap">
+      <h2 id="all">All closings</h2>
+      <nav aria-label="Jump to a property type">
+        <ul role="list" class="jump">
+          {groups.map((g) => <li><a href={`#${g.id}`}>{g.short}</a> <span class="soft">{g.items.length}</span></li>)}
+          {privateDeals.length > 0 && <li><a href="#private">Private sales</a> <span class="soft">{privateDeals.length}</span></li>}
+        </ul>
+      </nav>
+      {
+        groups.map((g) => (
+          <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+            <h3 id={`${g.id}-h`}>{g.name}</h3>
+            <ul role="list">
+              {g.items.map((d) => {
+                const each = perUnit(d);
+                return (
+                  <li class="deal">
+                    <a href={`/closed-deals/${d.slug}`}>{d.address}</a>
+                    <span class="amount">{money(d.price)}</span>
+                    <span class="soft what">
+                      {[d.kind, d.city, each && `${each.value} ${each.label}`].filter(Boolean).join(" · ")}
+                    </span>
+                    <span class="soft when">
+                      {sideLabel(d)} · {monthYear(d.closed, "short")}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+      {
+        privateDeals.length > 0 && (
+          <section class="group" id="private" aria-labelledby="private-h">
+            <h3 id="private-h">Private sales</h3>
+            <p class="soft">These contracts keep information private, so there's no address or price here.</p>
+            <ul role="list">
+              {privateDeals.map((d) => (
+                <li class="private">
+                  <strong>{d.kind}</strong> <span class="soft">Charleston area · {d.year_closed}</span>
+                  <p>{d.story} {sideLine(d)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <p class="small soft note">
+        "Buyer" and "Seller" show which side I represented. Some of these I worked on with another agent, and each page says so. Prices
+        are full closing prices. Not every closing is listed. {site.mls_attribution} Closings that weren't in the MLS come from the closing papers.
+      </p>
+    </div>
+  </section>
+
+  <CtaBlock
+    heading="Own a building like one of these?"
+    line="Send me the address. I'll tell you what similar ones have sold for and what I'd check first."
+    withCall
+    where="closed_deals"
+  />
+</BaseLayout>
+
+<style>
+  .head {
+    padding-block: var(--space-4) var(--space-2);
+  }
+  .soft {
+    color: var(--pluff-soft);
+  }
+  .recent {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 60rem) {
+    .recent {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+  .recent li {
+    border-top: 1px solid var(--pluff);
+    padding-top: var(--space-2);
+  }
+  .recent h3 {
+    margin-bottom: 0.25rem;
+  }
+  .recent .price {
+    font-family: var(--font-display, inherit);
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  .jump a {
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
+  .group {
+    margin-top: var(--space-4);
+    scroll-margin-top: 5rem;
+  }
+  .deal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem var(--space-2);
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--rule);
+    line-height: 1.4;
+  }
+  .deal a {
+    font-weight: 600;
+  }
+  .amount,
+  .when {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .amount {
+    font-weight: 600;
+  }
+  .what,
+  .when {
+    font-size: var(--text-small);
+  }
+  @media (min-width: 60rem) {
+    .deal {
+      grid-template-columns: 22rem minmax(0, 1fr) 11rem 8rem;
+      align-items: baseline;
+    }
+    .deal .what {
+      order: 1;
+    }
+    .deal .when {
+      order: 2;
+    }
+    .deal .amount {
+      order: 3;
+    }
+  }
+  .private {
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--rule);
+    max-width: 46rem;
+  }
+  .private p {
+    margin: 0.25rem 0 0;
+  }
+  .note {
+    margin-top: var(--space-4);
+    max-width: 46rem;
+  }
+</style>

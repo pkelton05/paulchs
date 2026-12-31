@@ -1,4 +1,5 @@
 // @ts-check
+import { readFile } from "node:fs/promises";
 import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
@@ -7,6 +8,11 @@ import { sitemapExclusions } from "./src/lib/sitemap-gate.mjs";
 const exclusions = await sitemapExclusions();
 // Utility pages that should never be indexed.
 for (const p of ["/market-monday/thanks", "/off-market/thanks", "/property-value/thanks", "/send-the-deal/sent"]) exclusions.add(p);
+
+// Closed deals: house and condo pages are short, so only /closed-deals and the
+// multifamily, commercial and land pages go in the sitemap (src/lib/deals.ts → indexed).
+const { deals } = JSON.parse(await readFile(new URL("./data/closed-deals.json", import.meta.url), "utf8"));
+for (const d of deals) if (d.group === "houses" || d.group === "condos-townhomes") exclusions.add(`/closed-deals/${d.slug}`);
 
 export default defineConfig({
   site: "https://paulchs.com",

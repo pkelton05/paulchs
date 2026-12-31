@@ -35,7 +35,7 @@
     "aggregates_approved": true,
     "individual_listings_approved": false,
     "paul_closing_counts_approved": true,
-    "paul_closing_counts_scope": "counts only – never addresses or prices of Paul's sales",
+    "paul_closing_counts_scope": "counts only, except on /closed-deals, where Paul asked on 2026-12-30 for his own closings with addresses and prices (data/closed-deals.json). Broker-in-charge review still open.",
     "neighborhood_pages_approved": false
   },
 

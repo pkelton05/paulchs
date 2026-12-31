@@ -4,7 +4,6 @@
 // seller-facing pages; it renders from data/site.json once the broker confirms it.
 import PageLayout from "../layouts/PageLayout.astro";
 import CtaBlock from "../components/CtaBlock.astro";
-import ReviewOnly from "../components/ReviewOnly.astro";
 import { site } from "../lib/site";
 
 type Agency = { text: string; form_title: string; form_url: string; form_source: string } | null;
@@ -63,9 +62,10 @@ const agency = (site as Record<string, unknown>).agency_disclosure as Agency;
       </section>
     )
   }
-  <ReviewOnly kind="need">
-    [NEED from Paul: recent sales to show, with client permission.]
-  </ReviewOnly>
+  <section aria-labelledby="sold">
+    <h2 id="sold">What I've closed</h2>
+    <p>I keep a list of my closings with the price, the date, and the basics on each property. <a href="/closed-deals">See my closed deals</a>.</p>
+  </section>
 
   <CtaBlock slot="after" heading="Thinking about selling? Send me the address." withCall where="selling" />
 </PageLayout>

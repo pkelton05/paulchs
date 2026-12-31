@@ -1,0 +1,202 @@
+---
+// One short case study per closing. All facts and words come from data/closed-deals.json.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CtaBlock from "../../components/CtaBlock.astro";
+import Drawing from "../../components/Drawing.astro";
+import { site } from "../../lib/site";
+import { areaFor, dealBySlug, deals, GROUPS, indexed, money, monthYear, number, perUnit, sideLine, type Deal } from "../../lib/deals";
+
+export function getStaticPaths() {
+  return deals.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+interface Props {
+  d: Deal;
+}
+const { d } = Astro.props;
+
+const area = await areaFor(d);
+const each = perUnit(d);
+const group = GROUPS.find((g) => g.id === d.group)!;
+const others = d.same_property.map(dealBySlug).filter((x): x is Deal => Boolean(x));
+const more = deals.filter((x) => x.group === d.group && x.slug !== d.slug && !d.same_property.includes(x.slug)).slice(0, 3);
+const fromMls = d.id.startsWith("mls-");
+
+const art = d.group === "houses" ? "single-house" : d.group === "multifamily" && d.units ? (d.units <= 2 ? "duplex" : "fourplex") : null;
+const facts = [
+  ["Type", d.kind],
+  ["Units", d.units && d.units > 1 ? String(d.units) : null],
+  ["Pads", d.pads ? String(d.pads) : null],
+  [d.units ? "Unit mix" : "Layout", d.beds],
+  ["Building size", d.sqft ? `${number(d.sqft)} sq ft` : null],
+  ["Year built", d.year ? String(d.year) : null],
+  ["Lot", d.acres ? `${d.acres} acres` : null],
+  ["Neighborhood", d.neighborhood],
+].filter((f): f is [string, string] => Boolean(f[1]));
+
+const cta =
+  d.group === "multifamily"
+    ? { heading: "Own a building like this?", line: "Send me the address. I'll tell you what similar ones have sold for and what I'd check first." }
+    : { heading: "Have a property like this in mind?", line: "Send me the address, whether you're buying or selling. You don't need it figured out." };
+---
+
+<BaseLayout
+  title={`${d.address}, ${d.city} | ${d.kind} sold ${monthYear(d.closed)} | ${site.name}`}
+  description={`${d.kind} in ${d.city}, SC, closed ${monthYear(d.closed)} at ${money(d.price)}. ${d.story.split(". ")[0].replace(/\.$/, "")}.`}
+  noindex={!indexed(d)}
+>
+  <article class="wrap page">
+    <Breadcrumb items={[{ label: "Closed deals", href: "/closed-deals" }, { label: group.short }]} />
+    <header class:list={["top", { "has-art": art }]}>
+      <div>
+        <h1>{d.address}</h1>
+        <p class="soft">{d.city}, SC {d.zip} · Closed {monthYear(d.closed)}</p>
+        <p class="lead">{d.story}</p>
+        <p>{sideLine(d)}</p>
+      </div>
+      {art && (
+        <div>
+          <div class="art"><Drawing name={art} /></div>
+          <p class="small soft caption">A drawing, not the actual property.</p>
+        </div>
+      )}
+    </header>
+
+    <dl class="numbers">
+      <div><dt>{money(d.price)}</dt><dd>closing price</dd></div>
+      {each && <div><dt>{each.value}</dt><dd>{each.label}</dd></div>}
+    </dl>
+
+    <h2>The basics</h2>
+    <dl class="facts">
+      {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {area && <div><dt>Area guide</dt><dd><a href={area.href}>{area.name}</a></dd></div>}
+    </dl>
+
+    {
+      others.length > 0 && (
+        <section>
+          <h2>Same property, another sale</h2>
+          <ul role="list" class="links">
+            {others.map((o) => (
+              <li>
+                <a href={`/closed-deals/${o.slug}`}>{monthYear(o.closed)}, {money(o.price)}</a>
+                <span class="small soft">{sideLine(o)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      more.length > 0 && (
+        <section>
+          <h2>More closed deals</h2>
+          <ul role="list" class="links">
+            {more.map((o) => (
+              <li>
+                <a href={`/closed-deals/${o.slug}`}>{o.address}</a>
+                <span class="small soft">{o.kind} · {o.city} · {money(o.price)} · {monthYear(o.closed)}</span>
+              </li>
+            ))}
+          </ul>
+          <p><a href="/closed-deals">See all my closings</a></p>
+        </section>
+      )
+    }
+
+    <p class="small soft source">{fromMls ? site.mls_attribution : "Source: closing papers for this sale."}</p>
+  </article>
+  <CtaBlock heading={cta.heading} line={cta.line} withCall where="closed_deal" />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-4);
+  }
+  .soft {
+    color: var(--pluff-soft);
+  }
+  .top {
+    max-width: 46rem;
+  }
+  .top.has-art {
+    max-width: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .art {
+    border-bottom: 1px solid var(--pluff);
+  }
+  .art :global(.spot) {
+    margin-inline: auto;
+  }
+  .caption {
+    margin: 0.5rem 0 0;
+    text-align: center;
+  }
+  @media (min-width: 60rem) {
+    .top.has-art {
+      grid-template-columns: 1.7fr 1fr;
+      gap: var(--space-5);
+      align-items: end;
+    }
+  }
+  .numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-block: var(--space-3);
+  }
+  .numbers div {
+    border-top: 1px solid var(--pluff);
+    padding-top: var(--space-1);
+    min-width: 9rem;
+  }
+  .numbers dt {
+    font-family: var(--font-display, inherit);
+    font-size: 2.75rem;
+    line-height: 1.1;
+  }
+  .numbers dd {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-small);
+    color: var(--pluff-soft);
+  }
+  h2 {
+    margin-top: var(--space-4);
+  }
+  .facts,
+  .links {
+    max-width: 46rem;
+    margin: 0;
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+  .facts dt {
+    color: var(--pluff-soft);
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .links li {
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+  .links a,
+  .links span {
+    display: block;
+  }
+  .links + p {
+    margin-top: var(--space-2);
+  }
+  .source {
+    margin-top: var(--space-4);
+  }
+</style>
